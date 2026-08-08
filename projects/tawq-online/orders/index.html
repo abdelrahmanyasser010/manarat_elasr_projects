@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
+<title>إدارة طلبات المتجر — طوق الأونلاين</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="../../../assets/css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand site-link" href="../../../index.html">
+<span class="logo">م</span>
+<span><strong>مؤسسة منارات العصر</strong><small>خطط المشروعات والرؤى</small></span>
+</a>
+<div class="nav-actions"><a class="ghost site-link" href="../../../index.html">المشروعات</a></div>
+</div>
+</header>
+<main class="report-wrap">
+<div class="report-toolbar">
+<a class="ghost site-link" href="../index.html">→ العودة إلى طوق الأونلاين</a>
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير التقرير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / تصدير PDF</span>
+</button>
+</div>
+<article class="report-paper">
+<div class="report-cover" style="background:linear-gradient(135deg,#FDC53A,#FFE58E);color:#252F3D">
+<div class="cover-mark">طلبات المتجر</div>
+<h1 style="color:#252F3D">خطة تطوير إدارة الطلبات داخل نقطة البيع</h1>
+<p style="color:#4D5664">واجهة متجاوبة مرتبطة بالباك إند الحالي للابتوب والموبايل</p>
+</div>
+<div class="report-body">
+
+<section>
+<h2>1. ملخص الخطة</h2>
+<div class="intro">تطوير تجربة طلبات المتجر داخل نقطة البيع مع الحفاظ على نقطة البيع الحالية. يبدأ الوصول من أيقونة الطلبات في الـAppBar، ثم تُفتح لوحة الطلبات وتعرض الحالات والأعداد والطلبات والإجراءات، مع تحميل الطلب في نقطة البيع وتحديث حالته وطباعته.</div>
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>الميزانية النهائية</span><strong>120 دولار</strong></div>
+<div class="report-summary-box"><span>مدة التنفيذ</span><strong>10 أيام عمل</strong></div>
+<div class="report-summary-box"><span>الحالة</span><strong>بانتظار الاعتماد</strong></div>
+</div>
+<div class="note">التكلفة النهائية تشمل الواجهة والربط والاختبارات والتوثيق ضمن النطاق الموضح. لا تشمل إنشاء خدمات باك إند جديدة غير موجودة؛ أي نقص جوهري في الـAPI يُوثق ويُعتمد كعمل منفصل قبل تنفيذه.</div>
+</section>
+<section>
+<h2>2. الشكل التشغيلي المطلوب</h2>
+<div class="scope-grid">
+<div class="scope-card"><h3>أيقونة في AppBar</h3><p>أيقونة واضحة لطلبات المتجر مع Badge يعرض عدد الطلبات الجديدة أو التي تحتاج تدخلًا.</p></div>
+<div class="scope-card"><h3>لوحة جانبية متجاوبة</h3><p>على اللابتوب تظهر Drawer بعرض مناسب دون إخفاء نقطة البيع بالكامل، وعلى الموبايل تتحول إلى صفحة/Sheet كاملة.</p></div>
+<div class="scope-card"><h3>تبويبات الحالات</h3><p>جديد، قيد التنفيذ، تم الشحن، تم التسليم، مرفوض، مرتجع، مع العدد الحقيقي لكل حالة.</p></div>
+<div class="scope-card"><h3>بطاقة طلب مختصرة</h3><p>رقم الطلب، المتجر، العميل، الهاتف، عدد الأصناف، الإجمالي، التاريخ ونوع الطلب الكامل أو الجزئي.</p></div>
+<div class="scope-card"><h3>تحميل في نقطة البيع</h3><p>تحميل أصناف الطلب وكمياتها وأسعارها وبيانات العميل داخل الفاتورة الحالية مع حفظ مرجع الطلب.</p></div>
+<div class="scope-card"><h3>الإجراءات والطباعة</h3><p>قبول، رفض، تغيير الحالة، طباعة الطلب، وإظهار الإجراء المناسب حسب الحالة والصلاحيات.</p></div>
+</div>
+</section>
+<section>
+<h2>3. حالات الطلب</h2>
+<div class="status-flow">
+<div class="status-node new">جديد</div><div class="status-node progress">قيد التنفيذ</div><div class="status-node shipped">تم الشحن</div><div class="status-node delivered">تم التسليم</div><div class="status-node rejected">مرفوض</div><div class="status-node returned">مرتجع</div>
+</div>
+<p>تعرض الواجهة الانتقالات التي يسمح بها الباك إند فقط. لا تُثبت قواعد انتقال جديدة في الفرونت قبل مراجعة الخدمة الحالية والصلاحيات.</p>
+</section>
+<section>
+<h2>4. الربط بالباك إند</h2>
+<div class="flow">
+<div>مراجعة الكود الحالي وتحديد خدمة جلب الطلبات والعدادات وتفاصيل الطلب.</div>
+<div>توثيق قيم الحالات الفعلية القادمة من السيرفر وربطها بتسميات الواجهة دون تغيير العقود.</div>
+<div>استخدام API تغيير الحالة الموجود، مع Loading ونجاح وفشل واسترجاع الحالة السابقة عند الخطأ.</div>
+<div>تحميل الطلب في نقطة البيع بعد فحص السلة الحالية والفرع والمخزن والمناوبة والصلاحية.</div>
+<div>الحفاظ على orderId/source داخل الفاتورة لمنع التكرار وربط الإكمال بالطلب الأصلي.</div>
+<div>إضافة اختبارات للطلبات الفارغة، فشل الشبكة، التحديث المتزامن والصلاحيات.</div>
+</div>
+</section>
+<section>
+<h2>5. توزيع المدة والتكلفة</h2>
+<table class="estimate-table">
+<thead><tr><th>المهمة</th><th>المدة</th><th>التكلفة</th></tr></thead>
+<tbody>
+<tr><td>مراجعة الواجهة الحالية والباك إند وتوثيق العقود والحالات</td><td>يوم ونصف</td><td>15 دولار</td></tr>
+<tr><td>إعادة تصميم Drawer والأيقونة والعدادات للابتوب والموبايل</td><td>يوم ونصف</td><td>20 دولار</td></tr>
+<tr><td>التبويبات وبطاقات الطلبات والإجراءات وتغيير الحالة</td><td>يومان</td><td>25 دولار</td></tr>
+<tr><td>القبول والرفض والتحميل في نقطة البيع والطباعة</td><td>يومان</td><td>25 دولار</td></tr>
+<tr><td>ضبط التجاوب وحالات التحميل والفراغ والخطأ والصلاحيات</td><td>يوم ونصف</td><td>15 دولار</td></tr>
+<tr><td>اختبارات التكامل والمراجعة والتوثيق والتسليم</td><td>يوم ونصف</td><td>20 دولار</td></tr>
+<tr class="total"><td>الإجمالي النهائي</td><td>10 أيام عمل</td><td>120 دولار</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>6. معايير القبول</h2>
+<ul>
+<li>عداد الأيقونة والتبويبات يعكس بيانات السيرفر بعد التحديث.</li>
+<li>الإجراءات لا تظهر إلا حسب حالة الطلب والصلاحية.</li>
+<li>تحميل الطلب لا يكرر الأصناف ولا يفقد بيانات العميل أو الأسعار.</li>
+<li>تغيير الحالة يظل محفوظًا بعد إعادة فتح الصفحة.</li>
+<li>الواجهة صالحة للابتوب والموبايل ولا تكسر مساحة نقطة البيع.</li>
+<li>الطباعة تستخدم المسار الحالي أو قالبًا معتمدًا دون فتح نافذة فارغة.</li>
+<li>لا توجد Mock Data أو أسماء Endpoints مفترضة في النسخة النهائية.</li>
+</ul>
+</section>
+
+</div>
+</article>
+</main>
+<footer class="footer">مؤسسة منارات العصر — مرجع خطط المشروعات</footer>
+<script src="../../../assets/js/site.js"></script>
+</body></html>

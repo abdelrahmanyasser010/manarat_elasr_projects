@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
+<title>إنشاء طوق المحلي</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="../../assets/css/styles.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand site-link" href="../../index.html">
+<span class="logo">م</span>
+<span><strong>مؤسسة منارات العصر</strong><small>خطط المشروعات والرؤى</small></span>
+</a>
+<div class="nav-actions"><a class="ghost site-link" href="../../index.html">المشروعات</a></div>
+</div>
+</header>
+<main class="report-wrap">
+<div class="report-toolbar">
+<a class="ghost site-link" href="index.html">→ العودة إلى طوق المحلي</a>
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير التقرير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / تصدير PDF</span>
+</button>
+</div>
+<div class="report-paper">
+<div class="report-cover">
+<div class="cover-mark">طوق المحلي</div>
+<h1>خطة إنشاء النظام المحلي</h1>
+<p>نسخة ديسكتوب لإدارة نقطة البيع والمخزون بقاعدة بيانات محلية</p>
+</div>
+<div class="report-body">
+<section>
+<h2>1. تعريف النظام</h2>
+<div class="intro">
+            طوق المحلي هو نسخة ديسكتوب مستقلة تعتمد على الواجهات الأساسية المعروفة في طوق،
+            مع تحويل تشغيل نقطة البيع والمخزون والعمليات اليومية إلى قاعدة بيانات محلية SQLite.
+            الهدف أن يستمر النشاط في العمل داخل الجهاز دون الاعتماد على اتصال دائم بالإنترنت.
+          </div>
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>الميزانية</span><strong>1,265 دولار</strong></div>
+<div class="report-summary-box"><span>المدفوع</span><strong>1,265 دولار</strong></div>
+<div class="report-summary-box"><span>المرحلة الحالية</span><strong>اختبار النظام</strong></div>
+</div>
+</section>
+<section>
+<h2>2. رحلة الشراء والتفعيل</h2>
+<div class="flow">
+<div>يطلب العميل التطبيق من صفحة البيع ويتم إتمام الدفع.</div>
+<div>يظهر رابط تنزيل مباشر مع رخصة الشراء الخاصة بالعميل.</div>
+<div>عند أول تشغيل يطلب التطبيق إدخال الرخصة.</div>
+<div>يجمع التطبيق بصمة الجهاز من بيانات المعالج والشبكة ويرسلها مع الرخصة إلى السيرفر.</div>
+<div>يرجع السيرفر بحالة التفعيل وتوكين مشفر يربط الرخصة بالجهاز.</div>
+<div>يحفظ التطبيق التوكين ويبدأ التشغيل بعد نجاح التحقق.</div>
+</div>
+</section>
+<section>
+<h2>3. حماية النسخة وإدارة الرخصة</h2>
+<p>
+            عند كل تشغيل يفك التطبيق بيانات التوكين ويقارن بصمة الجهاز الحالية بالبيانات المحفوظة داخله.
+            يسمح بالتشغيل عند تحقق نسبة تطابق مناسبة، مع مراعاة أن بعض مكونات الجهاز قد تتغير بمرور الوقت.
+          </p>
+<div class="feature-grid">
+<div class="feature-box">
+<h3>تغيير مكونات الجهاز</h3>
+<p>يمكن طلب إصدار توكين جديد من لوحة التحكم، ثم يتصل التطبيق بالإنترنت لتحميل التوكين البديل.</p>
+</div>
+<div class="feature-box">
+<h3>إيقاف أو إعادة التفعيل</h3>
+<p>يمكن إيقاف نسخة عميل مؤقتًا أو إعادة تفعيلها عند اتصال التطبيق بالخدمة المركزية.</p>
+</div>
+<div class="feature-box">
+<h3>منع نقل النسخة</h3>
+<p>الرخصة مرتبطة ببصمة الجهاز، ولذلك لا تعمل النسخة المنسوخة على جهاز آخر دون تصريح جديد.</p>
+</div>
+<div class="feature-box">
+<h3>خدمة العملاء</h3>
+<p>يتم دعم إعادة تكوين التوكين، تصفير قاعدة البيانات، وتعديل بيانات المنشأة الأساسية.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>4. التحديثات والإشعارات</h2>
+<p>
+            يحتفظ طوق المحلي بمسار كود مستقل عن النسخة السحابية لتسهيل إضافة خصائص محلية
+            وإدارة الإصدارات دون الحاجة إلى فصل معقد داخل مشروع واحد. عند توفر الإنترنت،
+            يستطيع التطبيق عرض التحديثات والإصدارات الجديدة ومعلوماتها، ثم تنزيل التحديث المناسب.
+          </p>
+<div class="note">
+            يمكن لاحقًا اعتماد نموذج بيع تحديثات أو فتح خصائص محددة حسب الباقة والرخصة،
+            لكن طريقة البيع النهائية تحتاج قرارًا تجاريًا قبل التنفيذ.
+          </div>
+</section>
+<section>
+<h2>5. النسخ الاحتياطي والاسترجاع</h2>
+<p>يختار المستخدم وجهة النسخ الاحتياطي والفاصل الزمني بين النسخ، مع إمكانية إنشاء نسخة يدوية في أي وقت.</p>
+<div class="feature-grid">
+<div class="feature-box"><h3>فلاشة أو قرص خارجي</h3><p>حفظ نسخة قابلة للنقل خارج الجهاز.</p></div>
+<div class="feature-box"><h3>Google Drive</h3><p>رفع نسخة احتياطية إلى حساب المستخدم.</p></div>
+<div class="feature-box"><h3>مكان آخر داخل الجهاز</h3><p>اختيار مجلد مختلف عن مجلد التشغيل الأساسي.</p></div>
+<div class="feature-box"><h3>سجل النسخ</h3><p>حفظ تاريخ كل نسخة وإتاحة استرجاع نسخة سابقة بدل الحالية.</p></div>
+</div>
+<div class="note">
+            النسخ المتزامن إلى سيرفر الشركة ليس ضمن النسخة الأولى؛ لأنه أكثر تكلفة وتعقيدًا ويحتاج إدارة تعارضات ومزامنة.
+          </div>
+</section>
+<section>
+<h2>6. الوظائف الرئيسية</h2>
+<div class="feature-grid">
+<div class="feature-box"><h3>قاعدة البيانات المحلية</h3><p>بناء الجداول والعلاقات بالاعتماد على توصيف النظام الحالي، مع تنفيذ الأكواد المحلية اللازمة.</p></div>
+<div class="feature-box"><h3>إدارة التطبيق</h3><p>تسجيل الرخصة، حفظ إعدادات الجهاز، التحقق من التفعيل، وعرض التحديثات.</p></div>
+<div class="feature-box"><h3>المركزية والإعدادات</h3><p>الملخص، المخازن، المستخدمون، إعدادات الفرع والبيانات الأساسية.</p></div>
+<div class="feature-box"><h3>قراءة المنتجات</h3><p>استيراد المنتجات من ملفات Excel لتسهيل تجهيز البيانات الأولية.</p></div>
+<div class="feature-box"><h3>العمليات اليومية</h3><p>المبيعات، الإيصالات، المرتجعات، السندات، المناوبات، العملاء والتقارير.</p></div>
+<div class="feature-box"><h3>الطباعة</h3><p>توسيع دعم الطباعة ليشمل التقارير والخصائص الجديدة في النسخة المحلية.</p></div>
+</div>
+</section>
+<section>
+<h2>7. مراحل التنفيذ</h2>
+<div class="phase-list">
+<div class="phase-item">
+<div><h3>بناء قاعدة البيانات المحلية</h3><p>الجداول والعلاقات الخاصة بالمنتجات والأصناف والخدمات والمخزون والمبيعات والحسابات وباقي الوحدات.</p></div>
+<div class="phase-value"><strong>38 يومًا</strong><span>التقدير المرسل: 645 دولار</span></div>
+</div>
+<div class="phase-item">
+<div><h3>تفعيل الطباعة في التقارير</h3><p>إضافة الطباعة لحركة المبيعات والمخزون والحسابات وكشف حساب العميل.</p></div>
+<div class="phase-value"><strong>8 أيام</strong><span>120 دولار</span></div>
+</div>
+<div class="phase-item">
+<div><h3>بناء المركزية والضبط</h3><p>الإعدادات العامة، الطاولات، مجموعات الطباعة، المستخدمون ووظائفهم.</p></div>
+<div class="phase-value"><strong>5 أيام</strong><span>60 دولار</span></div>
+</div>
+<div class="phase-item">
+<div><h3>إدارة التطبيق والرخص والتحديثات</h3><p>الرخصة وبصمة الجهاز والتوكين والتحديثات والنسخ الاحتياطي والإشعارات وخدمة العملاء.</p></div>
+<div class="phase-value"><strong>14 يومًا</strong><span>250 دولار</span></div>
+</div>
+<div class="phase-item">
+<div><h3>ربط الوظائف بقاعدة البيانات الجديدة</h3><p>تحويل الوحدات الحالية لتعمل على SQLite واللوجيك المحلي.</p></div>
+<div class="phase-value"><strong>17 يومًا</strong><span>170 دولار</span></div>
+</div>
+</div>
+</section>
+<section>
+<h2>8. الإجمالي والملاحظة الحسابية</h2>
+<div class="summary">تم الانتهاء من التطوير، وتم سداد ميزانية إنشاء النظام بالكامل وقدرها <strong>1,265 دولار</strong>. المشروع حاليًا في مرحلة الاختبار.</div>
+<div class="risk">
+            توجد فروق حسابية بين بعض البنود التفصيلية والإجماليات المكتوبة في البيانات الأصلية.
+            لذلك تم عرض إجمالي المشروع كما ورد، ويجب مراجعة توزيع الميزانية بندًا بندًا قبل الاعتماد المالي النهائي.
+          </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="footer">مؤسسة منارات العصر — مرجع خطط المشروعات</footer>
+<script src="../../assets/js/site.js"></script>
+</body></html>
