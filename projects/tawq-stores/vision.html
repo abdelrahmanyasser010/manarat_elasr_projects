@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
+<title>الرؤية المعمارية الهجينة — متاجر طوق</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+</head>
+<body class="page-tawq-stores page-report">
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand site-link" href="../../index.html">
+<span class="logo">م</span>
+<span><strong>مؤسسة منارات العصر</strong><small>خطط المشروعات والرؤى</small></span>
+</a>
+<div class="nav-actions"><a class="ghost site-link" href="../../index.html">المشروعات</a></div>
+</div>
+</header>
+
+<main class="report-wrap">
+<div class="report-toolbar">
+<a class="ghost site-link" href="index.html">→ العودة إلى مراحل متاجر طوق</a>
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير التقرير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / تصدير PDF</span>
+</button>
+</div>
+
+<article class="report-paper">
+<div class="report-cover">
+<div class="cover-mark">متاجر طوق</div>
+<h1>الرؤية المعمارية الهجينة لتطبيقات المتاجر</h1>
+<p>تحليل وتطوير استراتيجية البناء: التحول الذكي نحو (Flutter + WebView Engine)</p>
+</div>
+
+<div class="report-body">
+
+<section>
+<h2>1. الملخص التنفيذي والتحول في الرؤية</h2>
+<div class="intro">
+في البداية، كان التوجه يميل نحو بناء التطبيق بـ <strong>Flutter الكامل (Native 100%)</strong>. وكان استبعاد الـ WebView مقصوداً بهدف تأمين الأداء والاستقرار وتجربة المستخدم المعتادة. ولكن مع تعمق تصور المشروع كمنصة <strong>White Label Platform</strong> تخدم مئات المتاجر والتصاميم والبلوكات المتغيرة، تبدلت الأولويات الإدارية والتشغيلية.
+</div>
+
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>النموذج السابق</span><strong>Flutter كامل (Native)</strong></div>
+<div class="report-summary-box"><span>النموذج المعتمد</span><strong>Flutter + WebView Engine</strong></div>
+<div class="report-summary-box"><span>الهدف الأسمى</span><strong>النمو السريع وتوحيد الكود</strong></div>
+</div>
+
+<div class="note">
+<strong>السؤال الجوهري للقرار:</strong> "هل من الأفضل أن نبني كل شيء بشكل مثالي من ناحية التطبيق فقط، أم نبني المنصة بطريقة تقلل إعادة كتابة الكود وتحد من نقاط الخطأ وتكلفة الصيانة على المدى الطويل؟"
+</div>
+</section>
+
+<section>
+<h2>2. لماذا كنا نستبعد الـ WebView في البداية؟</h2>
+<p>كان لدينا سببان أساسيان ومبرران لاستبعاد الـ WebView في مرحلة التفكير الأولى:</p>
+
+<div class="two">
+<div class="mini">
+<h3>1. التضحية بالأداء (Performance Layer)</h3>
+<p>تطبيق Flutter الكامل يملك سيطرة مباشرة على الواجهة، بينما يضيف الـ WebView طبقة معالجة إضافية بين التطبيق والمستخدم:</p>
+<div class="status-line" style="margin-top:8px">
+<span class="badge" style="background:#eee;color:#333">Flutter ↓ WebView ↓ React/Next.js ↓ الواجهة</span>
+</div>
+<p style="margin-top:8px;font-size:12px">من الطبيعي أن تحدث خسارة محددة في التفاعلات الكثيفة والصفحات الثقيلة، وهي تنازل واعي ومحسوب.</p>
+</div>
+
+<div class="mini">
+<h3>2. قبول التطبيقات في المتاجر (Store Approval)</h3>
+<p>القلق الأكبر كان عدم قبول التطبيقات في Apple App Store أو Google Play بحجة أنها مجرد "موقع إلكتروني داخل WebView" دون تقديم قيمة موبايل حقيقية.</p>
+<p style="margin-top:8px;font-size:12px">لذلك كان التوجه الأولي الأكثر أماناً تقنياً هو البناء الكامل بـ Flutter.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>3. ماذا تغير الآن؟ (النموذج الهجين الذكي)</h2>
+<p>بعد دراسة طبيعة المنتج، اكتشفنا أن الـ WebView في حالتنا لا يأتي كوحدة مستقلة أو مجرد تغليف للموقع، بل كـ <strong>محرك متجر داخل تطبيق Flutter حقيقي</strong>.</p>
+
+<div class="flow">
+<div><strong>طبقة Flutter (الـ Native Layer):</strong> مسؤولة عن وظائف الموبايل الأصلية: الإشعارات، الـ Deep Links، مشاركة المنتجات، الكاميرا، الملفات، الصلاحيات، وحالة التطبيق.</div>
+<div><strong>طبقة الويب (الـ Web Engine):</strong> مسؤولة عن المكونات المتبدلة باستمرار: الواجهات، الثيمات، البلوكات الديناميكية، المحتوى، والتصميمات.</div>
+</div>
+
+<div class="intro" style="margin-top:14px">
+<strong>النتيجة:</strong> نحن لا نتخلى عن Flutter، بل نستخدمه بشكل أذكى بدل إعادة بناء واجهات ومكونات موجودة بالفعل على الويب.
+</div>
+</section>
+
+<section>
+<h2>4. أهمية تقليل تكرار الكود للمنظومة (White Label Platform)</h2>
+<p>المشروع ليس متجراً واحداً، بل منظومة إنشاء متاجر متكاملة (White Label Platform). كثرة التجار والثيمات والبلوكات تجعل تكرار نفس المنطق في مكانين (Web + Flutter) مجازفة تزيد من احتمالية وجود أخطاء (Bugs) وتضاعف تكاليف الصيانة.</p>
+
+<div class="two">
+<div class="block">
+<h3>النموذج التقليدي المكرر ❌</h3>
+<p>كود الويب + كود واجهات Flutter مستقل لكل شاشة وبلوك وثيم، مما يعين تكرار الاختبار والتطوير مرتين.</p>
+</div>
+<div class="block" style="border-color:var(--red)!important">
+<h3>النموذج المعتمد الموحد ✔️</h3>
+<p>متجر الويب هو المصدر الموحد (Single Source of Truth) للويب والموبايل معاً، مما يقلل نقاط الصيانة والاختبار.</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2>5. تقييم المقايضة: التنازل المحدود مقابل المكاسب الهائلة</h2>
+<p>نحن لا نضحي بالجودة، بل نجري مقايضة إدارية وهندسية محسوبة بدقة:</p>
+
+<table class="cost-table">
+<thead>
+<tr>
+<th>وجه المقارنة</th>
+<th>Flutter كامل (Native)</th>
+<th>Flutter + WebView هجين</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>الأداء وتجربة الموبايل</strong></td>
+<td>أداء 100% بدون طبقات إضافية</td>
+<td>تنازل محدود قدره (10-15%) مقابل سرعة التطوير</td>
+</tr>
+<tr>
+<td><strong>سرعة إضافة الثيمات والـ Blocks</strong></td>
+<td>بطيئة وتحتاج بناء وتحديث لكل تطبيق</td>
+<td>فورية ولحظية من لوحة التحكم مباشرة</td>
+</tr>
+<tr>
+<td><strong>تكرار الكود ونقاط الصيانة</strong></td>
+<td>مزدوج (تطوير واجهتين مستقلتين)</td>
+<td>مصدر واحد موحد (Single Source of Truth)</td>
+</tr>
+<tr>
+<td><strong>الحاجة لتحديثات متكررة في المتاجر</strong></td>
+<td>عالية عند كل تغيير في شكل المتجر</td>
+<td>منخفضة جداً وتقتصر على ميزات الموبايل الأصلية</td>
+</tr>
+<tr class="total">
+<td><strong>القرار والتوصية</strong></td>
+<td>خيار ممتاز للمرحلة المتقدمة</td>
+<td>الخيار الأنسب لمرحلة النمو السريع والتوسع</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>6. إدارة المخاطر وتحديات التنفيذ</h2>
+<div class="risk">
+<strong>قرار معماري بمغامرة محسوبة:</strong> ندرك وجود 3 تحديات رئيسية وضعت لها خطط تعامل مباشرة:
+</div>
+
+<div class="phase-list">
+<div class="phase-item">
+<div>
+<h3>1. الأداء والتفاعلات الكثيفة</h3>
+<p>التعامل مع الشاشات الثقيلة بتحسين كود الويب وتأمين استجابة ملساء للأجهزة المحمولة.</p>
+</div>
+<div class="phase-value"><strong>حل تقني</strong><span>تحسين الويب</span></div>
+</div>
+<div class="phase-item">
+<div>
+<h3>2. تشغيل الـ Offline</h3>
+<p>إتاحة الشاشات والخدمات الأساسية عبر طبقة Flutter لحين عودة الاتصال الشبكي.</p>
+</div>
+<div class="phase-value"><strong>حل هجين</strong><span>Flutter Layer</span></div>
+</div>
+<div class="phase-item">
+<div>
+<h3>3. سياسات ومراجعات المتاجر (App Stores)</h3>
+<p>التأكيد على تقديم قيمة Native حقيقية (إشعارات، كاميرا، مشاركة، صلاحيات) لضمان قبول Apple و Google.</p>
+</div>
+<div class="phase-value"><strong>ضمان القبول</strong><span>Native Features</span></div>
+</div>
+</div>
+</section>
+
+<section>
+<h2>7. خارطة الطريق المستقبليّة (Future Evolution)</h2>
+<p>القرار المعماري الحالي ليس جموداً أبدياً، بل هو استراتيجية مرحلية متدرجة:</p>
+
+<div class="flow">
+<div><strong>المرحلة الأولى (الانطلاق والنمو):</strong> اعتماد (Flutter + WebView) لبناء المتاجر بسرعة، واختبار السوق، وتقليل تكاليف الصيانة والتكرار.</div>
+<div><strong>المرحلة الثانية (التطور حسب الحاجة):</strong> عند تنامي قاعدة التجار وزيادة حجم الاستثمار، يمكن تحويل الأجزاء والشاشات الأكثر طلباً للأداء العالي إلى Flutter Native تدريجياً.</div>
+</div>
+
+<div class="summary" style="margin-top:20px">
+<strong>الخلاصة المعمارية:</strong> نحن لا نقول إن WebView أفضل مطلقاً من Flutter، بل نقول إنه في مشروع متاجر طوق (White Label) كفتنا ترجح التنازل المحدود في الأداء والقبول التجاري مقابل مكسب هائل في سرعة تطوير المنصة، تقليل الأخطاء، وسرعة التوسع في السوق.
+</div>
+</section>
+
+</div>
+</article>
+</main>
+
+<footer class="footer">مؤسسة منارات العصر — مرجع خطط المشروعات</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
