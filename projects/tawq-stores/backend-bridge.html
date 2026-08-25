@@ -281,16 +281,83 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 </div>
 
 <div class="mini" style="margin-top:14px">
-<h3>5. اختيار الملفات (pick_file)</h3>
+<h3>5. اختيار ملفات متعددة (pick_file - Multiple Files)</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<span class="s">"image"</span>, <span class="s">"pdf"</span>],<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">false</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"max_size_mb"</span>: <span class="n">10</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">true</span><br/>
 &nbsp;&nbsp;}<br/>
 }
+</div>
+<p style="font-size:11px"><strong>النتيجة المرجعة لقائمة ملفات:</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"files"</span>: [<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"doc1.pdf"</span>, <span class="k">"size_bytes"</span>: <span class="n">1048576</span>, <span class="k">"mime_type"</span>: <span class="s">"application/pdf"</span>, <span class="k">"url"</span>: <span class="s">"https://store.com/uploads/doc1.pdf"</span> },<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"img2.jpg"</span>, <span class="k">"size_bytes"</span>: <span class="n">2048000</span>, <span class="k">"mime_type"</span>: <span class="s">"image/jpeg"</span>, <span class="k">"url"</span>: <span class="s">"https://store.com/uploads/img2.jpg"</span> }<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+
+<div class="two" style="margin-top:14px">
+<div class="mini">
+<h3>6. جلب معلومات الجهاز (get_device_info)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_device_info"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_006"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {}<br/>
+}
+</div>
+<p style="font-size:11px"><strong>النتيجة المرجعة:</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_device_info"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_006"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"os_version"</span>: <span class="s">"14.0"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"app_version"</span>: <span class="s">"1.2.0"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"device_model"</span>: <span class="s">"Samsung Galaxy S23"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"screen_width"</span>: <span class="n">1080</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"screen_height"</span>: <span class="n">2340</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+
+<div class="mini">
+<h3>7. مسح الباركود / QR (scan_barcode)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"scan_barcode"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_007"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: { <span class="k">"format"</span>: <span class="s">"all"</span> }<br/>
+}
+</div>
+<p style="font-size:11px"><strong>النتيجة المرجعة:</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"scan_barcode"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_007"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"code"</span>: <span class="s">"6291100012345"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"format"</span>: <span class="s">"EAN_13"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
 </div>
 </div>
 </section>
@@ -324,15 +391,35 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 <div><strong>فتح الصفحة:</strong> تمرير الرابط للـ WebView وعرض صفحة الطلب المحددة مباشرة.</div>
 </div>
 
-<h3 style="margin-top:16px">تسجيل أجهزة المستخدمين (FCM Token Registration):</h3>
-<p>إضافة آلية لاستقبال وحفظ FCM Token الخاص بكل جهاز في الباك إند وتحديثه عند التغيير:</p>
-<div class="code-block">
+<h3 style="margin-top:16px">تسجيل أجهزة المستخدمين ومزامنة الجلسات (Token Registration &amp; Auth Sync):</h3>
+<p>إضافة آلية لاستقبال وحفظ FCM Token ومزامنة بيانات جلسة الدخول بين الـWeb والتطبيق:</p>
+
+<div class="two">
+<div class="mini">
+<p style="font-size:11px"><strong>1. تسجيل جهاز المستخدم (FCM Token):</strong></p>
+<div class="code-block" style="margin-top:4px">
 {<br/>
 &nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
 &nbsp;&nbsp;<span class="k">"device_id"</span>: <span class="s">"device-abc-123"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
 }
+</div>
+</div>
+<div class="mini">
+<p style="font-size:11px"><strong>2. مزامنة الجلسة (Auth Session Sync):</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"sync_auth"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_009"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"auth_token"</span>: <span class="s">"Bearer eyJhbGci..."</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"store_id"</span>: <span class="s">"store_88"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
 </div>
 
 <h3 style="margin-top:16px">صيغ الروابط المباشرة (Deep Links Standard):</h3>
@@ -379,46 +466,11 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 </table>
 </section>
 
-<!-- Section 6: Tasks Table -->
+<!-- Section 6: Agreement -->
 <section>
-<h2>6. جدول المهام المطلوبة من الـWeb والـBackend</h2>
-
-<table class="cost-table">
-<thead>
-<tr>
-<th>#</th>
-<th>المهمة المطلوبة</th>
-<th>التفاصيل الفنية للتجهيز والتكامل</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>1</td><td>تجهيز المتجر للعمل داخل WebView</td><td>مراجعة الواجهات، السلاسة والتجاوب التام داخل بيئة الـ WebView</td></tr>
-<tr><td>2</td><td>مراجعة الجلسات و Auth Storage</td><td>فحص واستقرار تسجيل الدخول، الجلسات، Cookies، و LocalStorage</td></tr>
-<tr><td>3</td><td>مراجعة السلة والطلبات والنماذج</td><td>تأكيد استقرار السلة، إنشاء الطلبات، الدفع الإلكتروني، والـ Forms</td></tr>
-<tr><td>4</td><td>تجهيز رفع الملفات والصور</td><td>دعم وتسهيل رفع الصور والملفات من داخل WebView بسلاسة</td></tr>
-<tr><td>5</td><td>تجهيز الروابط المباشرة</td><td>اعتماد صيغ Deep Links للصفحات والمنتجات والطلبات والأنشطة</td></tr>
-<tr><td>6</td><td>إنشاء واجهة التواصل مع Flutter</td><td>بناء طبقة الـ JavaScript Bridge المستقبلة والمحيطة بالأوامر</td></tr>
-<tr><td>7</td><td>تطبيق نظام Request / Response</td><td>اعتماد بروتوكول JSON لتداول الطلبات والاستجابات بين الطرفين</td></tr>
-<tr><td>8</td><td>تجهيز وظائف الجهاز من جانب الـWeb</td><td>ربط أزرار الكاميرا، الموقع، المشاركة والملفات بالـ Native Bridge</td></tr>
-<tr><td>9</td><td>تجهيز الإشعارات والـ Payload</td><td>إعداد رسائل الباك إند وربطها بالـ Actions والروابط المباشرة</td></tr>
-<tr><td>10</td><td>ربط FCM Token بالـBackend</td><td>إنشاء API استقبال وحفظ الـ Token وتحديثه حسب المستخدم والجهاز</td></tr>
-<tr><td>11</td><td>تعديل الـ API لدعم التطبيق</td><td>تطوير أو تعديل نقاط الـ API لتأمين سرعة واستجابة التطبيق</td></tr>
-<tr><td>12</td><td>معالجة نتائج وأخطاء التطبيق</td><td>تأقلم الـWeb مع أكواد الأخطاء وإظهار تنبيهات مناسبة للمستخدم</td></tr>
-<tr><td>13</td><td>اختبار المتجر داخل WebView</td><td>فحص شامل للأداء، الجلسات، التجاوب، والاستجابة داخل التطبيق</td></tr>
-<tr><td>14</td><td>اختبار التكامل وإصلاح المشاكل</td><td>اختبار دورة الأوامر الكاملة مع تطبيق Flutter وإصلاح أي ثغرات</td></tr>
-</tbody>
-</table>
-
-<div class="note" style="margin-top:16px">
-<strong>ملاحظة مالية:</strong> قائمة المهام موثقة تقنياً وهيكلياً، وتكاليف التنفيذ المالية ستحدد وتعتمد لاحقاً.
-</div>
-</section>
-
-<!-- Section 7: Agreement -->
-<section>
-<h2>7. نقطة الاعتماد الأساسية (Native Bridge Contract)</h2>
+<h2>6. نقطة الاعتماد والتنسيق الأساسية (Native Bridge Contract)</h2>
 <div class="summary">
-قبل بدء التنفيذ، يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة. وسيصبح هذا العقد المعماري قابلاً لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
+هذه الوثيقة مسودة تقنية للتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة، لتصبيح قابلة لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
 </div>
 </section>
 
