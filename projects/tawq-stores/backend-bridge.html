@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
-<title>وثيقة التكامل الفني بين تطبيق Flutter والمتجر والـBackend — متاجر طوق</title>
+<title>متاجر طوق — وثيقة التكامل الفني بين تطبيق Flutter والمتجر والـBackend</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -56,112 +56,156 @@
 
 <article class="report-paper">
 <div class="report-cover">
-<div class="cover-mark">متاجر طوق — مسودة تنسيق تقني</div>
-<h1>وثيقة التكامل الفني بين تطبيق Flutter والمتجر والـBackend</h1>
-<p>تحديد المهام ونقاط التكامل بين مطور تطبيق Flutter ومطور Web/Backend لتنفيذ تطبيق المتجر بنظام WebView</p>
+<div class="cover-mark">متاجر طوق — وثيقة التكامل الفني</div>
+<h1>التكامل بين تطبيق Flutter والمتجر والـBackend</h1>
+<p>تحويل المتجر الحالي إلى تطبيق Mobile WebView مع إضافة الوظائف الأصلية للهاتف عند الحاجة</p>
 </div>
 
 <div class="report-body">
 
 <div class="risk" style="background:#fff3cd!important;color:#856404!important;border-right-color:#ffebaa!important;margin-bottom:20px;border-right:4px solid #f59e0b!important">
-<strong>الحالة:</strong> مسودة تنسيق تقني — قابلة للمراجعة والاعتماد النهائي.<br/>
-<strong>نطاق الوثيقة:</strong> تحديد المهام ونقاط التكامل بين مطور تطبيق Flutter ومطور Web/Backend لتنفيذ تطبيق المتجر بنظام WebView.
+<strong>الحالة:</strong> مسودة تنسيق فني قابلة للاعتماد.<br/>
+<strong>نوع التطبيق:</strong> WebView &bull; <strong>المتجر:</strong> موجود ويعمل بالفعل &bull; <strong>الـBackend:</strong> موجود ويعمل بالفعل.<br/>
+<strong>الهدف:</strong> تحويل المتجر الحالي إلى تطبيق Mobile WebView مع إضافة الوظائف الأصلية للهاتف عند الحاجة.
 </div>
 
 <!-- Section 1 -->
 <section>
-<h2>1. نطاق العمل وتحديد المسؤوليات</h2>
+<h2>1. نطاق المشروع</h2>
 <div class="intro">
-المتجر والـBackend الأساسي <strong>موجودان ويعملان بالفعل</strong>.<br/>
-لذلك لا يتضمن المشروع إعادة بناء الأنظمة الحالية، وإنما يقتصر العمل على <strong>تهيئة المتجر للعمل داخل WebView، وإضافة التكامل مع الوظائف Native الموجودة في الهاتف، وربط الإشعارات بالتطبيق.</strong>
+المشروع لا يتضمن إعادة بناء المتجر أو الـBackend.<br/>
+المتجر الحالي سيستمر في العمل كما هو من خلال المتصفح، وسيتم تشغيل نفس المتجر داخل تطبيق Flutter باستخدام WebView.<br/>
+ويتم إضافة طبقة تكامل بين الموقع وتطبيق Flutter تسمح للموقع باستدعاء بعض وظائف الهاتف الأصلية عند الحاجة.
 </div>
 
-<div class="two" style="margin-top:14px">
-<div class="block">
-<h3>الأنظمة الموجودة ولا يتم إعادة بنائها 🔒</h3>
+<div class="block" style="margin-top:14px">
+<h3>الأنظمة الموجودة بالفعل ولا يتم إعادة بنائها 🔒</h3>
+<div class="two" style="margin-top:8px">
+<div>
 <ul>
-<li>تسجيل الدخول وإدارة الجلسات الحالية.</li>
+<li>تسجيل الدخول.</li>
+<li>إدارة المستخدمين والجلسات.</li>
 <li>المنتجات والأقسام والأسعار.</li>
 <li>السلة والطلبات.</li>
-<li>نماذج الشراء.</li>
-<li>الدفع الإلكتروني.</li>
+<li>نماذج الشراء والدفع.</li>
 <li>الـAPIs الحالية.</li>
-<li>خدمات الـBackend الحالية.</li>
-<li>نظام رفع الملفات الموجود حاليًا.</li>
-<li>منطق المتجر والعمليات التجارية الحالية.</li>
 </ul>
 </div>
-
-<div class="block" style="border-color:var(--burgundy)!important">
-<h3>المطلوب من مطور Web / Backend ⚡</h3>
+<div>
 <ul>
-<li>التأكد من توافق المتجر الحالي مع WebView.</li>
-<li>معالجة أي وظائف في الموقع لا تعمل بشكل صحيح داخل WebView.</li>
-<li>إضافة التكامل مع واجهة <code>NativeBridge</code> حسب الـContract المعتمد.</li>
-<li>استدعاء الوظائف Native عند الحاجة من داخل الموقع.</li>
-<li>استقبال نتائج الوظائف Native ومعالجتها داخل الـWeb.</li>
-<li>الحفاظ على آليات الـUpload الحالية في الـBackend.</li>
-<li>إضافة/تعديل التكامل اللازم لتسجيل أجهزة المستخدمين وFCM Token.</li>
-<li>تجهيز بيانات الإشعارات التي يرسلها الـBackend للتطبيق.</li>
-<li>تحديد المسار الذي يتم فتحه داخل WebView عند الضغط على الإشعار.</li>
+<li>نظام رفع الملفات الحالي.</li>
+<li>منطق المتجر وقاعدة البيانات.</li>
+<li>الخدمات الحالية للـBackend.</li>
+<li>العمليات التجارية الحالية.</li>
 </ul>
 </div>
 </div>
-
-<div class="mini" style="margin-top:14px">
-<h3>المطلوب من تطبيق Flutter 📱</h3>
-<ul>
-<li>تشغيل المتجر داخل WebView.</li>
-<li>توفير واجهة <code>NativeBridge</code>.</li>
-<li>تنفيذ الوظائف Native المتفق عليها.</li>
-<li>طلب أذونات الجهاز عند الحاجة.</li>
-<li>إعادة نتائج الوظائف إلى الـWeb.</li>
-<li>استقبال إشعارات FCM.</li>
-<li>التعامل مع الضغط على الإشعار وفتح المسار المطلوب داخل WebView.</li>
-</ul>
 </div>
 </section>
 
 <!-- Section 2 -->
 <section>
-<h2>2. مبدأ تشغيل المتجر</h2>
-<p>يستمر الموقع في العمل بصورة طبيعية عند فتحه من المتصفح العادي. وعند فتحه داخل تطبيق Flutter، تكون وظائف الـNative متاحة من خلال الـBridge.</p>
+<h2>2. مسؤوليات كل طرف</h2>
 
 <div class="two">
 <div class="mini">
-<h3>في المتصفح العادي (Browser)</h3>
-<div class="flow" style="gap:6px">
-<div>المتصفح العادي</div>
-<div>الموقع يعمل بشكل طبيعي</div>
-<div>بدون Native Bridge</div>
+<h3>أولًا: مسؤوليات Flutter 📱</h3>
+<ul>
+<li>إنشاء تطبيق WebView وتحميل المتجر داخله.</li>
+<li>إنشاء وتشغيل Native Bridge.</li>
+<li>تنفيذ الوظائف Native المطلوبة.</li>
+<li>طلب أذونات الجهاز عند الحاجة (الكاميرا، الموقع، الملفات).</li>
+<li>فتح الكاميرا والحصول على الموقع.</li>
+<li>فتح نافذة المشاركة الأصلية ومشاركة الموقع.</li>
+<li>التعامل مع اختيار الملفات.</li>
+<li>استقبال إشعارات FCM والتعامل مع الضغط عليها.</li>
+<li>فتح الصفحة المطلوبة داخل WebView.</li>
+<li>التعامل مع حالات رفض الأذونات والأخطاء.</li>
+<li>حماية الـBridge بحيث لا يتم استدعاؤه من مصادر غير معتمدة.</li>
+</ul>
 </div>
-</div>
+
 <div class="mini">
-<h3>في التطبيق (Flutter App)</h3>
-<div class="flow" style="gap:6px">
-<div>Flutter App ← WebView</div>
-<div>المتجر ← NativeBridge</div>
-<div>وظائف الهاتف Native</div>
+<h3>ثانيًا: مسؤوليات Web / Backend 💻</h3>
+<p><strong>Web:</strong></p>
+<ul>
+<li>إضافة كود التكامل مع <code>NativeBridge</code>.</li>
+<li>استدعاء الوظيفة Native المطلوبة عند الحاجة واستقبال النتيجة.</li>
+<li>استخدام النتيجة داخل واجهة المتجر.</li>
+<li>الحفاظ على نظام المتجر الحالي ونظام رفع الملفات الحالي.</li>
+<li>التأكد من عمل صفحات المتجر داخل WebView ومعالجة أي مشاكل Web محددة تظهر داخلها.</li>
+</ul>
+<p style="margin-top:10px"><strong>Backend:</strong></p>
+<ul>
+<li>إضافة دعم تسجيل FCM Token إذا لم يكن موجودًا بالفعل.</li>
+<li>ربط Token بالمستخدم والجهاز، وتوفير أو تعديل Endpoint تسجيل الجهاز إذا لزم.</li>
+<li>إرسال إشعارات FCM وتضمين المسار المطلوب فتحه داخل بيانات الإشعار.</li>
+</ul>
+<div class="note" style="margin-top:8px">
+<strong>ملاحظة حاسمة:</strong> لا يوجد مطلوب لإعادة بناء أي جزء من الـBackend الحالي.
 </div>
 </div>
 </div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)">ولا يتم تغيير منطق المتجر الأساسي بسبب تشغيله داخل التطبيق.</p>
 </section>
 
 <!-- Section 3 -->
 <section>
-<h2>3. نظام التواصل بين Web وFlutter — Native Bridge</h2>
-<p>يتم اعتماد بروتوكول موحد للتواصل بين الـWeb وتطبيق Flutter باستخدام رسائل JSON.</p>
+<h2>3. طريقة عمل التطبيق</h2>
+<p>التطبيق سيكون عبارة عن:</p>
 
-<div class="note">
-<strong>مبدأ الـBridge:</strong> يتم توفير واجهة JavaScript باسم <code>NativeBridge</code> من جانب تطبيق Flutter. ويتعامل الـWeb مع الواجهة المعلنة فقط، دون الاعتماد على طريقة التنفيذ الداخلية المستخدمة في Flutter أو مكتبة WebView. أي أن طريقة تنفيذ الـBridge داخليًا تعتبر مسؤولية تطبيق Flutter، بينما يلتزم الـWeb بالـContract المتفق عليه.
+<div class="flow" style="margin-bottom:14px">
+<div><strong>Flutter Application</strong></div>
+<div><strong>WebView</strong></div>
+<div><strong>المتجر الحالي</strong></div>
+</div>
+
+<p>وفي حالة احتاج المتجر إلى وظيفة موجودة في الهاتف:</p>
+<div class="flow" style="margin-bottom:14px">
+<div>Web</div>
+<div>NativeBridge</div>
+<div>Flutter</div>
+<div>Native API</div>
+<div>نتيجة</div>
+<div>Web</div>
+</div>
+
+<div class="mini">
+<h3>مثال دورة التقاط صورة:</h3>
+<div class="flow">
+<div>المستخدم يضغط "التقاط صورة" في المتجر</div>
+<div>الموقع يطلب <code>open_camera</code></div>
+<div>Flutter يستقبل الطلب ويطلب إذن الكاميرا إذا لزم</div>
+<div>يفتح الكاميرا والتقاط الصورة</div>
+<div>Flutter يعيد النتيجة للـWeb</div>
+<div>الـWeb يكمل عملية الرفع بالطريقة الحالية</div>
+</div>
 </div>
 </section>
 
 <!-- Section 4 -->
 <section>
-<h2>4. طلب من Web إلى Flutter</h2>
-<p>الشكل الموحد للطلب:</p>
+<h2>4. تشغيل الموقع داخل وخارج التطبيق</h2>
+<p>الموقع يجب أن يستمر في العمل بشكل طبيعي في المتصفح العادي.</p>
+
+<div class="two">
+<div class="mini">
+<h3>عند فتحه في Browser</h3>
+<p>لا يوجد <code>NativeBridge</code>، وبالتالي يستمر الموقع باستخدام وظائف الويب الطبيعية.</p>
+</div>
+<div class="mini">
+<h3>عند فتحه داخل التطبيق</h3>
+<p>يصبح <code>window.NativeBridge</code> متاحًا، وعند الحاجة يمكن للـWeb استدعاء الوظائف Native.</p>
+</div>
+</div>
+<p style="margin-top:10px;font-size:12px;color:var(--muted)"><strong>وبالتالي لا يتم إنشاء نسخة منفصلة من المتجر للتطبيق.</strong></p>
+</section>
+
+<!-- Section 5 -->
+<section>
+<h2>5. Native Bridge</h2>
+<p>يتم الاتفاق على واجهة موحدة بين Flutter والـWeb. الـWeb لا يهتم بكيفية تنفيذ Flutter للـBridge داخليًا، هو فقط يتعامل مع الواجهة المتفق عليها.</p>
+
+<h3>طلب من Web إلى Flutter:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -171,23 +215,7 @@
 }
 </div>
 
-<table class="cost-table">
-<thead>
-<tr><th>الحقل</th><th>الوصف</th></tr>
-</thead>
-<tbody>
-<tr><td><code>version</code></td><td>إصدار الـBridge</td></tr>
-<tr><td><code>action</code></td><td>العملية المطلوبة</td></tr>
-<tr><td><code>request_id</code></td><td>معرف فريد للطلب</td></tr>
-<tr><td><code>payload</code></td><td>البيانات المطلوبة لتنفيذ العملية</td></tr>
-</tbody>
-</table>
-</section>
-
-<!-- Section 5 -->
-<section>
-<h2>5. استجابة Flutter إلى Web</h2>
-<p>الشكل الموحد للاستجابة الناجحة:</p>
+<h3>الاستجابة:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -199,7 +227,7 @@
 }
 </div>
 
-<p>وفي حالة الخطأ:</p>
+<h3>في حالة الخطأ:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -217,81 +245,53 @@
 
 <!-- Section 6 -->
 <section>
-<h2>6. آلية استدعاء الـBridge من Web</h2>
-<p>يستخدم الـWeb واجهة موحدة لاستدعاء الوظائف Native:</p>
+<h2>6. استدعاء الوظائف من Web</h2>
+<p>يتم توفير دالة موحدة في الموقع لاستدعاء الوظائف Native:</p>
 <div class="code-block">
 <span class="k">function</span> callNativeBridge(action, payload = {}) {<br/>
 &nbsp;&nbsp;<span class="k">const</span> requestId = <span class="s">"req_"</span> + crypto.randomUUID();<br/>
 <br/>
-&nbsp;&nbsp;<span class="k">const</span> requestData = {<br/>
+&nbsp;&nbsp;<span class="k">const</span> request = {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">version</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">action</span>: action,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">action</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">request_id</span>: requestId,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">payload</span>: payload<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">payload</span><br/>
 &nbsp;&nbsp;};<br/>
 <br/>
 &nbsp;&nbsp;<span class="k">if</span> (window.NativeBridge) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;window.NativeBridge.postMessage(<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JSON.stringify(requestData)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;JSON.stringify(request)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;);<br/>
-&nbsp;&nbsp;} <span class="k">else</span> {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;console.log(<span class="s">"Native Bridge is not available."</span>);<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-<p style="font-size:12px;color:var(--muted)">وفي حالة تشغيل الموقع من Browser عادي، لا يتم تنفيذ الوظيفة Native، ويستمر الموقع في العمل وفق آليته الطبيعية.</p>
+<div class="note">
+<strong>مهم:</strong> الكود السابق يمثل شكل التعامل المطلوب وليس إلزامًا لطريقة التنفيذ الداخلية في Flutter. ويتم استقبال النتيجة من خلال الآلية التي يتم الاتفاق عليها في الـBridge Contract.
+</div>
 </section>
 
 <!-- Section 7 -->
 <section>
-<h2>7. استقبال نتيجة الـNative Bridge داخل Web</h2>
-<p>يتم اعتماد Callback موحد:</p>
-<div class="code-block">
-window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
-<br/>
-&nbsp;&nbsp;<span class="k">const</span> res =<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">typeof</span> response === <span class="s">"string"</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;? JSON.parse(response)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: response;<br/>
-<br/>
-&nbsp;&nbsp;<span class="k">if</span> (res.success) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;console.log(<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Native action succeeded:"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.action,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.data<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br/>
-&nbsp;&nbsp;} <span class="k">else</span> {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;console.error(<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"Native action failed:"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.error.code,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;res.error.message<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;);<br/>
-&nbsp;&nbsp;}<br/>
-};
+<h2>7. الوظائف Native الأساسية</h2>
+<p>المرحلة الأولى تشمل الوظائف التالية:</p>
+<div class="flow" style="grid-template-columns:repeat(auto-fit, minmax(140px, 1fr))">
+<div>1. الكاميرا</div>
+<div>2. الموقع الجغرافي</div>
+<div>3. المشاركة العامة</div>
+<div>4. مشاركة الموقع</div>
+<div>5. اختيار الملفات</div>
+<div>6. الإشعارات</div>
 </div>
 </section>
 
 <!-- Section 8 -->
 <section>
-<h2>8. الوظائف Native الأساسية — MVP</h2>
-<div class="intro">
-الوظائف الأساسية المطلوبة في المرحلة الأولى هي:
-<ol style="margin:8px 20px 0">
-<li>فتح الكاميرا.</li>
-<li>الحصول على الموقع.</li>
-<li>المشاركة العامة.</li>
-<li>مشاركة الموقع.</li>
-<li>اختيار الملفات.</li>
-<li>الإشعارات وربطها بمسارات المتجر.</li>
-</ol>
+<h2>8. الكاميرا — open_camera</h2>
+<div class="code-block">
+<span class="k">Action:</span> <span class="s">"open_camera"</span>
 </div>
-</section>
 
-<!-- Section 9 -->
-<section>
-<h2>9. الكاميرا — open_camera</h2>
-
-<h3>طلب Web</h3>
+<h3>الطلب:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -303,41 +303,25 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 }
 </div>
 
-<h3>التنفيذ</h3>
+<h3>التنفيذ:</h3>
 <div class="flow">
-<div><strong>Web:</strong> استدعاء open_camera عبر NativeBridge.</div>
-<div><strong>Flutter:</strong> طلب Camera Permission عند الحاجة ← فتح الكاميرا ← التقاط الصورة.</div>
-<div><strong>إرجاع النتيجة:</strong> إعادة بيانات الملف إلى Web.</div>
+<div><strong>Web:</strong> يطلب فتح الكاميرا.</div>
+<div><strong>Flutter:</strong> يطلب Camera Permission عند الحاجة ← يفتح الكاميرا ← المستخدم يلتقط الصورة ← Flutter يعيد النتيجة للـWeb.</div>
 </div>
 
-<h3>الاستجابة</h3>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_001"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"file"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"photo.jpg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"size_bytes"</span>: <span class="n">1048576</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;},<br/>
-&nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
-}
-</div>
-
-<div class="note">
-<strong>ملاحظة:</strong> لا يفرض الـContract صيغة نقل محددة للملف مثل Base64. يتم اعتماد آلية نقل مناسبة تقنيًا بين Flutter والـWeb وفق تقنية WebView المستخدمة، مع الحفاظ على آلية رفع الملفات الحالية في الـWeb والـBackend.
+<div class="note" style="margin-top:14px">
+<strong>ملاحظة مهمة:</strong> <strong>لا يتم فرض Base64 أو URL أو Binary داخل الـContract.</strong> لأن طريقة نقل الملف من Flutter إلى Web تعتمد على تقنية WebView وطريقة التكامل المستخدمة. المهم أن النتيجة النهائية تكون قابلة للاستخدام بواسطة الـWeb لاستكمال عملية الرفع الحالية. <strong>الـBackend لا ينشئ Upload System جديد لهذا الغرض.</strong>
 </div>
 </section>
 
-<!-- Section 10 -->
+<!-- Section 9 -->
 <section>
-<h2>10. الموقع الجغرافي — get_location</h2>
+<h2>9. الموقع الجغرافي — get_location</h2>
+<div class="code-block">
+<span class="k">Action:</span> <span class="s">"get_location"</span>
+</div>
 
-<h3>طلب Web</h3>
+<h3>الطلب:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -349,14 +333,7 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 }
 </div>
 
-<h3>التنفيذ</h3>
-<div class="flow">
-<div><strong>Web:</strong> طلب الموقع الجغرافي عبر NativeBridge.</div>
-<div><strong>Flutter:</strong> طلب Location Permission ← الحصول على الإحداثيات الدقيقة.</div>
-<div><strong>إرجاع البيانات:</strong> تسليم بيانات الموقع للـ Web.</div>
-</div>
-
-<h3>الاستجابة</h3>
+<h3>النتيجة:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -367,17 +344,23 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"latitude"</span>: <span class="n">29.9792</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"longitude"</span>: <span class="n">31.1342</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"accuracy"</span>: <span class="n">10</span><br/>
-&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;},<br/>
 &nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
 }
 </div>
+
+<p><strong>Flutter مسؤول عن:</strong> طلب إذن الموقع، التأكد من تشغيل Location Service، الحصول على الإحداثيات، وإعادة النتيجة.<br/>
+<strong>الـWeb مسؤول عن:</strong> استخدام الإحداثيات داخل المتجر.</p>
 </section>
 
-<!-- Section 11 -->
+<!-- Section 10 -->
 <section>
-<h2>11. المشاركة العامة — share</h2>
+<h2>10. المشاركة العامة — share</h2>
+<div class="code-block">
+<span class="k">Action:</span> <span class="s">"share"</span>
+</div>
 
-<h3>طلب Web</h3>
+<h3>الطلب:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -390,19 +373,17 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-
-<h3>التنفيذ</h3>
-<div class="flow">
-<div><strong>Web:</strong> إرسال بيانات المشاركة عبر NativeBridge.</div>
-<div><strong>Flutter:</strong> فتح نافذة المشاركة الأصلية (Native Share Sheet) ليختار المستخدم التطبيق المطلوب.</div>
-</div>
+<p>Flutter يقوم بفتح Native Share Sheet، ويختار المستخدم التطبيق الذي يريد المشاركة من خلاله.</p>
 </section>
 
-<!-- Section 12 -->
+<!-- Section 11 -->
 <section>
-<h2>12. مشاركة الموقع — share_location</h2>
+<h2>11. مشاركة الموقع — share_location</h2>
+<div class="code-block">
+<span class="k">Action:</span> <span class="s">"share_location"</span>
+</div>
 
-<h3>طلب Web</h3>
+<h3>الطلب:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -415,14 +396,17 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-<p>ويقوم Flutter باستخدام آلية المشاركة الأصلية في الجهاز لمشاركة بيانات الموقع.</p>
+<p>Flutter يقوم باستخدام نظام المشاركة الأصلي في الهاتف لمشاركة بيانات الموقع.</p>
 </section>
 
-<!-- Section 13 -->
+<!-- Section 12 -->
 <section>
-<h2>13. اختيار الملفات — pick_file</h2>
+<h2>12. اختيار الملفات — pick_file</h2>
+<div class="code-block">
+<span class="k">Action:</span> <span class="s">"pick_file"</span>
+</div>
 
-<h3>طلب Web</h3>
+<h3>الطلب:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -438,59 +422,73 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 }
 </div>
 
-<h3>التنفيذ ومسار الرفع</h3>
+<h3>التنفيذ:</h3>
 <div class="flow">
-<div><strong>Web:</strong> طلب اختيار الملفات عبر NativeBridge.</div>
-<div><strong>Flutter:</strong> فتح Native File Picker ← اختيار الملفات ← إرجاع نتيجة الاختيار للـ Web.</div>
-<div><strong>Web &amp; Backend:</strong> الـWeb يتولى رفع الملفات عبر الـ Upload API الحالي إلى الـ Backend / Storage.</div>
+<div><strong>Web:</strong> يطلب اختيار الملفات.</div>
+<div><strong>Flutter:</strong> يفتح File Picker ← المستخدم يحدد الملفات ← Flutter يعيد نتيجة الاختيار.</div>
+<div><strong>Web:</strong> يستخدم الملف في نموذج الرفع الحالي.</div>
+<div><strong>Backend:</strong> يستقبل الملف من خلال نظام الـUpload الموجود بالفعل.</div>
 </div>
 
-<h3>مثال للاستجابة</h3>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"files"</span>: [<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"doc1.pdf"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"application/pdf"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"size_bytes"</span>: <span class="n">524288</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;},<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"img2.jpg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"size_bytes"</span>: <span class="n">1048576</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;]<br/>
-&nbsp;&nbsp;},<br/>
-&nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
-}
+<div class="note" style="margin-top:14px">
+<strong>مسؤولية الرفع:</strong> <strong>Flutter ليس مسؤولًا عن إنشاء نظام رفع جديد.</strong> و<strong>Backend ليس مطلوبًا منه إنشاء API جديد للملفات بسبب الـWebView.</strong> يتم استخدام النظام الموجود حاليًا قدر الإمكان.
 </div>
+</section>
 
-<div class="note">
-<strong>مسؤولية الرفع:</strong> Flutter مسؤول عن <strong>اختيار الملف فقط</strong>. أما رفع الملف ومعالجة الـUpload فتظل مسؤولية الـWeb والـBackend باستخدام النظام الموجود حاليًا، ولا يتم إنشاء نظام Upload جديد داخل Flutter ضمن هذا النطاق.
+<!-- Section 13 -->
+<section>
+<h2>13. أذونات الجهاز</h2>
+<p>الأذونات يتم التعامل معها من تطبيق Flutter لأنها أذونات خاصة بنظام التشغيل.</p>
+<div class="mini">
+<h3>الأذونات الأساسية المرتبطة بالمرحلة الأولى:</h3>
+<ul>
+<li>Camera Permission.</li>
+<li>Location Permission.</li>
+<li>أذونات الملفات المطلوبة حسب نظام التشغيل وطريقة اختيار الملفات.</li>
+</ul>
 </div>
+<p style="margin-top:10px"><strong>الحالات التي يجب التعامل معها:</strong> السماح، الرفض، الرفض الدائم، الخدمة مغلقة، وإلغاء العملية. والـWeb يحصل على نتيجة واضحة بدل التعامل مباشرة مع أذونات Android/iOS.</p>
 </section>
 
 <!-- Section 14 -->
 <section>
 <h2>14. الإشعارات — Firebase Cloud Messaging</h2>
-<p>يتم استخدام <strong>FCM</strong> لإرسال الإشعارات إلى تطبيق Flutter.</p>
+<p>يتم استخدام: <strong>Firebase Cloud Messaging — FCM</strong></p>
 
+<div class="two">
 <div class="mini">
-<h3>مسؤولية Backend في الإشعارات</h3>
+<h3>مسؤوليات Flutter 📱</h3>
 <ul>
-<li>تسجيل FCM Token الخاص بالجهاز.</li>
-<li>حفظ الـToken وربطه بالمستخدم/الجهاز.</li>
-<li>إرسال الإشعارات.</li>
-<li>إرسال المسار المطلوب فتحه عند الضغط على الإشعار.</li>
+<li>تسجيل الجهاز في FCM والحصول على FCM Token.</li>
+<li>إرسال Token للـBackend.</li>
+<li>استقبال الإشعارات وقراءة بيانات الإشعار.</li>
+<li>معرفة الـURL المطلوب وفتحه داخل WebView.</li>
 </ul>
 </div>
+<div class="mini">
+<h3>مسؤوليات Backend 💻</h3>
+<ul>
+<li>حفظ FCM Token وربطه بالمستخدم والجهاز.</li>
+<li>إرسال الإشعارات.</li>
+<li>إرسال الـURL المطلوب فتحه داخل بيانات الإشعار.</li>
+</ul>
+</div>
+</div>
+</section>
 
-<h3 style="margin-top:14px">بيانات تسجيل الجهاز</h3>
+<!-- Section 15 -->
+<section>
+<h2>15. تسجيل الجهاز</h2>
+<p>مثال البيانات التي يحتاجها الـBackend:</p>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"device_id"</span>: <span class="s">"device-abc-123"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
+}
+</div>
+
+<p>وإذا كان المستخدم مسجل الدخول:</p>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
@@ -499,14 +497,15 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
 }
 </div>
+<p style="font-size:12px;color:var(--muted)">طريقة ربط الجهاز بالمستخدم تعتمد على نظام Authentication الحالي. <strong>لا يتم إنشاء نظام مستخدمين أو تسجيل دخول جديد.</strong></p>
 </section>
 
-<!-- Section 15 -->
+<!-- Section 16 -->
 <section>
-<h2>15. شكل الإشعار</h2>
-<p>يتم اعتماد Action موحد: <code>open_url</code> بدل إنشاء Action منفصل لكل نوع من الصفحات.</p>
+<h2>16. شكل الإشعار</h2>
+<p>يتم استخدام Action موحد: <code>open_url</code> بدل إنشاء Action مختلف لكل صفحة.</p>
 
-<h3>مثال الـ Payload</h3>
+<h3>مثال:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"notification"</span>: {<br/>
@@ -514,7 +513,6 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"body"</span>: <span class="s">"لديك تحديث جديد على طلبك"</span><br/>
 &nbsp;&nbsp;},<br/>
 &nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"notification_id"</span>: <span class="s">"notif_123"</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_url"</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"/orders/123"</span><br/>
@@ -523,132 +521,191 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 }
 </div>
 
-<h3>مسار التنفيذ</h3>
+<h3>التنفيذ:</h3>
 <div class="flow">
-<div><strong>Backend:</strong> إرسال الإشعار عبر Firebase FCM.</div>
-<div><strong>Flutter:</strong> قراءة notification data ← التحقق من <code>action = open_url</code> ← قراءة <code>url</code>.</div>
-<div><strong>WebView:</strong> فتح المسار المطلوب مباشرة <code>/orders/123</code>.</div>
-</div>
-<p style="font-size:12px;color:var(--muted)">ويستخدم <code>notification_id</code> لتمييز الإشعار وربطه ببياناته عند الحاجة.</p>
-</section>
-
-<!-- Section 16 -->
-<section>
-<h2>16. مزامنة تسجيل الدخول</h2>
-<p>لا يتم إنشاء نظام تسجيل دخول جديد للتطبيق. المتجر لديه نظام تسجيل دخول وجلسات يعمل بالفعل.</p>
-<div class="intro">
-لذلك يتم <strong>الحفاظ على آلية المصادقة الحالية</strong>. وفي حالة احتياج WebView إلى أي معالجة إضافية للحفاظ على الجلسة أو Cookies أو Local Storage، يتم تنفيذ التعديل اللازم فقط. ولا يتم تمرير بيانات الاعتماد بين Flutter والـWeb إلا إذا تطلب نظام المصادقة الحالي ذلك وبآلية آمنة يتم الاتفاق عليها.
+<div><strong>Backend:</strong> يرسل FCM.</div>
+<div><strong>Flutter:</strong> يستقبل الإشعار ← يقرأ <code>action = open_url</code> ← يقرأ <code>url = /orders/123</code>.</div>
+<div><strong>WebView:</strong> يفتح الرابط المطلوب داخل المتجر.</div>
 </div>
 </section>
 
 <!-- Section 17 -->
 <section>
-<h2>17. المسارات الداخلية</h2>
-<p>يمكن للإشعار توجيه المستخدم إلى أي مسار داخل المتجر، مثل:</p>
+<h2>17. المسارات داخل المتجر</h2>
+<p>يمكن للإشعارات توجيه المستخدم إلى أي صفحة متاحة في المتجر، أمثلة:</p>
 <div class="two">
 <div class="mini">
 <ul>
-<li><code>/product/{product_id}</code> (مثال: <code>/product/123</code>)</li>
-<li><code>/category/{category_id}</code></li>
+<li><code>/product/123</code></li>
+<li><code>/category/45</code></li>
 </ul>
 </div>
 <div class="mini">
 <ul>
-<li><code>/order/{order_id}</code> (مثال: <code>/order/456</code>)</li>
-<li><code>/offers/{offer_id}</code> (مثال: <code>/offers/789</code>)</li>
+<li><code>/order/456</code></li>
+<li><code>/offers/789</code></li>
 </ul>
 </div>
 </div>
-<p style="font-size:12px;color:var(--muted)">هذه المسارات تستخدم للتنقل <strong>داخل الـWebView</strong>.</p>
+<p style="font-size:12px;color:var(--muted)">ولا يحتاج Flutter لمعرفة تفاصيل صفحات المتجر، هو فقط يفتح الـURL الذي أرسله الـBackend.</p>
 </section>
 
 <!-- Section 18 -->
 <section>
-<h2>18. الروابط الخارجية — خارج نطاق المرحلة الأولى</h2>
-<div class="note">
-فتح التطبيق مباشرة من رابط خارجي مثل (WhatsApp / SMS / Browser) باستخدام <strong>Android App Links</strong> أو <strong>iOS Universal Links</strong> يعتبر نطاقًا إضافيًا مستقلاً، ولا يدخل ضمن الـMVP إلا إذا تم الاتفاق عليه بشكل منفصل.
+<h2>18. تسجيل الدخول والجلسة</h2>
+<p><strong>لا يتم إنشاء نظام Authentication جديد للتطبيق.</strong> يستخدم التطبيق المتجر الحالي.</p>
+<div class="mini">
+<h3>المطلوب فقط التأكد من أن:</h3>
+<ul>
+<li>Cookies تعمل داخل WebView.</li>
+<li>Local Storage يعمل.</li>
+<li>جلسة المستخدم لا تضيع أثناء التنقل.</li>
+<li>إعادة فتح التطبيق لا تسبب مشاكل غير ضرورية في الجلسة.</li>
+</ul>
 </div>
+<p style="margin-top:10px;font-size:12px;color:var(--muted)">وفي حالة وجود مشكلة مرتبطة بطريقة WebView، يتم تعديلها بما يتناسب مع نظام الموقع الحالي.</p>
 </section>
 
 <!-- Section 19 -->
 <section>
 <h2>19. معالجة الأخطاء</h2>
-<p>يتم اعتماد قاموس موحد للأخطاء:</p>
+<p>يتم توحيد الأخطاء بين Flutter والـWeb:</p>
 
 <table class="cost-table">
 <thead>
-<tr><th>رمز الخطأ</th><th>الوصف</th></tr>
+<tr><th>الكود</th><th>المعنى</th></tr>
 </thead>
 <tbody>
-<tr><td><code>PERMISSION_DENIED</code></td><td>رفض المستخدم الإذن</td></tr>
-<tr><td><code>PERMISSION_PERMANENTLY_DENIED</code></td><td>تم رفض الإذن بشكل دائم من إعدادات النظام</td></tr>
-<tr><td><code>LOCATION_DISABLED</code></td><td>خدمة الموقع مغلقة</td></tr>
+<tr><td><code>PERMISSION_DENIED</code></td><td>المستخدم رفض الإذن</td></tr>
+<tr><td><code>PERMISSION_PERMANENTLY_DENIED</code></td><td>الإذن مرفوض من إعدادات النظام</td></tr>
+<tr><td><code>LOCATION_DISABLED</code></td><td>الموقع مغلق</td></tr>
 <tr><td><code>CAMERA_UNAVAILABLE</code></td><td>الكاميرا غير متاحة</td></tr>
 <tr><td><code>CAMERA_CANCELLED</code></td><td>المستخدم ألغى التصوير</td></tr>
 <tr><td><code>FILE_PICK_CANCELLED</code></td><td>المستخدم ألغى اختيار الملفات</td></tr>
 <tr><td><code>SHARE_CANCELLED</code></td><td>المستخدم ألغى المشاركة</td></tr>
-<tr><td><code>INVALID_ACTION</code></td><td>العملية غير معروفة أو غير مدعومة</td></tr>
-<tr><td><code>INVALID_PAYLOAD</code></td><td>بيانات الطلب ناقصة أو غير صحيحة</td></tr>
-<tr><td><code>UNAUTHORIZED_ORIGIN</code></td><td>محاولة استخدام الـBridge من مصدر غير موثوق</td></tr>
+<tr><td><code>INVALID_ACTION</code></td><td>العملية غير مدعومة</td></tr>
+<tr><td><code>INVALID_PAYLOAD</code></td><td>بيانات الطلب غير صحيحة</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 20 -->
 <section>
-<h2>20. العمليات الاختيارية — خارج MVP</h2>
-<p>لا تدخل العمليات التالية ضمن المرحلة الأولى إلا إذا ظهر احتياج فعلي:</p>
-<div class="code-block">
-get_device_info<br/>
-scan_barcode
+<h2>20. الوظائف غير المطلوبة في المرحلة الأولى</h2>
+<div class="intro">
+<strong>لا تدخل ضمن الـMVP:</strong>
+<div class="two" style="margin-top:8px">
+<div>
+<ul>
+<li><code>get_device_info</code></li>
+<li><code>scan_barcode</code></li>
+<li>Android App Links</li>
+<li>iOS Universal Links</li>
+<li>إعادة بناء Authentication.</li>
+</ul>
 </div>
-<p style="font-size:12px;color:var(--muted)">ويمكن إضافتها مستقبلًا بنفس بروتوكول الـNative Bridge دون تغيير الهيكل الأساسي.</p>
+<div>
+<ul>
+<li>إعادة بناء نظام Upload.</li>
+<li>إعادة بناء الـAPIs.</li>
+<li>إعادة بناء نظام الدفع.</li>
+<li>تحويل المتجر إلى تطبيق Native كامل.</li>
+</ul>
+</div>
+</div>
+</div>
+<p style="font-size:12px;color:var(--muted)">يمكن إضافة هذه الوظائف مستقبلاً باستخدام نفس هيكل الـNative Bridge.</p>
 </section>
 
 <!-- Section 21 -->
 <section>
-<h2>21. المتطلبات الأمنية الأساسية</h2>
-<p>يجب أن يسمح التطبيق باستخدام الـNative Bridge فقط من النطاقات المعتمدة الخاصة بالمتجر. ولا يتم السماح لأي صفحة أو Domain خارجي باستدعاء الوظائف Native.</p>
-<div class="mini">
-<h3>عناصر التحقق الأمني:</h3>
-<ul>
-<li>الـOrigin / Domain.</li>
-<li>صحة الـAction.</li>
-<li>صحة الـPayload.</li>
-<li>إصدار الـBridge.</li>
-<li>التعامل مع الأخطاء.</li>
-<li>عدم تنفيذ أي Action غير معتمد.</li>
-</ul>
+<h2>21. نقطة مهمة بخصوص الـBackend</h2>
+<div class="note">
+نظرًا لأن الـBackend والمتجر <strong>موجودان ويعملان بالفعل</strong>، فلا ينبغي اعتبار المشروع Backend Development من الصفر.<br/>
+العمل المطلوب من الـBackend يتركز في:
+<ol style="margin:8px 20px 0">
+<li>دعم تسجيل FCM Token.</li>
+<li>ربط الجهاز بالمستخدم عند الحاجة.</li>
+<li>إرسال FCM Notifications.</li>
+<li>تمرير الـURL داخل Notification Payload.</li>
+<li>أي تعديل بسيط مطلوب بسبب توافق الـWebView، إذا ظهر أثناء التنفيذ.</li>
+</ol>
+<p style="margin-top:8px"><strong>أي تطوير جديد خارج هذه النقاط يتم اعتباره نطاقًا إضافيًا ويتم تقديره منفصلًا.</strong></p>
 </div>
 </section>
 
 <!-- Section 22 -->
 <section>
-<h2>22. النطاق النهائي للتكامل</h2>
+<h2>22. النتيجة النهائية للتكامل</h2>
 
 <div class="two">
 <div class="block">
-<h3>Flutter 📱</h3>
-<p style="font-size:12px">WebView • Native Bridge • Camera • Location • Share • Share Location • File Picker • Permissions • FCM • Notification Handling • فتح المسارات داخل WebView</p>
+<h3>تطبيق Flutter 📱</h3>
+<p><strong>WebView</strong></p>
+<ul style="font-size:12px">
+<li>Native Bridge &bull; Camera &bull; Location</li>
+<li>Share &bull; Share Location &bull; File Picker</li>
+<li>Permissions &bull; FCM &bull; Notification Handling</li>
+<li>فتح صفحات المتجر</li>
+</ul>
 </div>
 
 <div class="block" style="border-color:var(--burgundy)!important">
-<h3>Web / Backend 💻</h3>
-<p style="font-size:12px">WebView Compatibility • NativeBridge Integration • استدعاء الوظائف Native • استقبال النتائج • استخدام Upload API الحالي • FCM Token Registration • إرسال Notifications • تحديد URL داخل Notification • الحفاظ على Authentication الحالي</p>
+<h3>Web &amp; Backend 💻</h3>
+<p><strong>المتجر والنظام الحالي</strong></p>
+<ul style="font-size:12px">
+<li>استدعاء Native Bridge واستقبال النتائج</li>
+<li>استخدام النتائج داخل الواجهة</li>
+<li>الحفاظ على نظام Upload الحالي والـ Authentication الحالي</li>
+<li>تسجيل FCM Token وإرسال Notifications</li>
+<li>تمرير URL داخل الإشعار وتعديلات التوافق الضرورية فقط</li>
+</ul>
 </div>
-</div>
-
-<div class="risk" style="margin-top:14px">
-<strong>خارج النطاق (لا يُطلب من الفريق):</strong> إعادة بناء المتجر • إعادة بناء Backend • إعادة بناء APIs • إعادة بناء نظام الدفع • إعادة بناء Upload System • تطبيق Native كامل بدل WebView • App Links / Universal Links • Barcode Scanner • Device Information
 </div>
 </section>
 
 <!-- Section 23 -->
 <section>
-<h2>23. الاعتماد النهائي — Native Bridge Contract</h2>
+<h2>23. المبدأ الأساسي للمشروع</h2>
 <div class="summary">
-يتم اعتماد هذه الوثيقة كمرجع للتنسيق بين <strong>مطور Flutter ومطور Web/Backend</strong>. ويشمل الـContract المعتمد: أسماء الـActions، شكل الـRequest والـResponse، بيانات الـPayload، أكواد الأخطاء، آلية الإشعارات، طريقة فتح المسارات، مسؤوليات كل طرف، وحدود التعديلات المطلوبة على المتجر والـBackend. ويتم تصميم الـContract بحيث يمكن <strong>إعادة استخدامه مع المتاجر المختلفة ضمن منصة الـWhite-Label</strong> دون الحاجة إلى تغيير الهيكل الأساسي للتكامل.
+<ul>
+<li><strong>المتجر يظل Web.</strong></li>
+<li><strong>Flutter هو الغلاف والتكامل Native.</strong></li>
+<li><strong>الـBackend يظل كما هو، مع تعديلات FCM والتكامل الضرورية فقط.</strong></li>
+<li><strong>ولا يتم نقل منطق المتجر إلى Flutter.</strong></li>
+<li><strong>ولا يتم إنشاء Backend جديد للتطبيق.</strong></li>
+<li><strong>ولا يتم إنشاء نظام رفع ملفات جديد.</strong></li>
+<li><strong>ولا يحتاج الموقع إلى معرفة كيفية تنفيذ Android أو iOS للوظائف Native؛ هو يتعامل فقط مع Native Bridge Contract الموحد.</strong></li>
+</ul>
 </div>
+</section>
+
+<!-- Section 24 -->
+<section>
+<h2>24. اعتماد الـContract</h2>
+<div class="intro">
+قبل بدء التنفيذ، يتم الاتفاق فقط على:
+<div class="two" style="margin-top:8px">
+<div>
+<ul>
+<li>أسماء الـActions.</li>
+<li>شكل الـRequest.</li>
+<li>شكل الـResponse.</li>
+<li>أسماء المتغيرات.</li>
+<li>أكواد الأخطاء.</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>طريقة استدعاء الـBridge.</li>
+<li>طريقة إعادة نتيجة الكاميرا والملفات.</li>
+<li>شكل FCM Payload.</li>
+<li>Endpoint تسجيل FCM Token.</li>
+</ul>
+</div>
+</div>
+</div>
+<p style="margin-top:10px">بعد اعتماد هذه النقاط، يستطيع مطور Flutter ومطور Web/Backend العمل بالتوازي دون اعتماد كل طرف على تفاصيل التنفيذ الداخلية للطرف الآخر.</p>
 </section>
 
 </div>
