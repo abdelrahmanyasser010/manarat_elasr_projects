@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="سياسة الخصوصية وحماية البيانات لتطبيق ونظام طوق المحلي" name="description"/>
+<title>سياسة الخصوصية — طوق المحلي</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+<style>
+.privacy-paper {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.08);
+  padding: 36px 40px;
+  margin: 24px auto 48px;
+  max-width: 900px;
+  line-height: 1.8;
+}
+.privacy-cover {
+  border-bottom: 2px solid var(--border, #e2e8f0);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+}
+.privacy-cover h1 {
+  font-size: clamp(22px, 3.5vw, 30px);
+  margin: 12px 0 8px;
+  color: #095F64;
+}
+.privacy-cover p {
+  color: var(--muted, #64748b);
+  margin: 0;
+  font-size: 14px;
+}
+.privacy-badge {
+  display: inline-block;
+  background: rgba(9, 95, 100, 0.1);
+  color: #095F64;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.privacy-section {
+  margin-bottom: 28px;
+}
+.privacy-section h2 {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: #1e293b;
+  margin-bottom: 12px;
+  border-right: 4px solid #095F64;
+  padding-right: 12px;
+}
+.privacy-section p, .privacy-section li {
+  color: #334155;
+  font-size: 14.5px;
+}
+.privacy-section ul {
+  padding-right: 20px;
+  margin: 8px 0 12px;
+}
+.privacy-section li {
+  margin-bottom: 6px;
+}
+.contact-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+</style>
+</head>
+<body class="page-tawq-local">
+<header class="topbar">
+<div class="wrap nav" style="justify-content:space-between;">
+<div class="brand" style="cursor:default;">
+<span class="logo" style="background:#095F64;color:#fff;">ط</span>
+<span><strong>طوق المحلي</strong><small>سياسة الخصوصية وحماية البيانات</small></span>
+</div>
+<div class="nav-actions">
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / PDF</span>
+</button>
+</div>
+</div>
+</header>
+
+<main class="wrap">
+<article class="privacy-paper">
+<div class="privacy-cover">
+<span class="privacy-badge">وثيقة رسمية معتمدة</span>
+<h1>سياسة الخصوصية وحماية البيانات — طوق المحلي</h1>
+<p>آخر تحديث: 25 أغسطس 2026 | الإصدار: 1.0</p>
+</div>
+
+<div class="privacy-section">
+<h2>1. مقدمة</h2>
+<p>
+تلتزم <strong>مؤسسة منارات العصر</strong> بحماية خصوصية وأمان بيانات مستخدمي نظام وتطبيق <strong>طوق المحلي</strong>. توضح هذه السياسة كيفية التعامل مع البيانات والمعلومات أثناء استخدام النظام، والتأكيد على التزامنا الكامل بمبادئ الأمان والسرية التامة لبيانات الأنشطة التجارية.
+</p>
+</div>
+
+<div class="privacy-section">
+<h2>2. طبيعة النظام والبيانات المحلية (Local-First Architecture)</h2>
+<p>
+يعمل نظام <strong>طوق المحلي</strong> بنظام المعالجة والتخزين المحلي المستقل (Offline Local-First Storage):
+</p>
+<ul>
+<li><strong>التخزين المحلي الكامل:</strong> يتم تخزين كافة بيانات المبيعات، الفواتير، المنتجات، العملاء، والمخزون محلياً على جهاز المستخدم داخل قاعدة بيانات محلية آمنة (SQLite).</li>
+<li><strong>استقلالية البيانات:</strong> لا يقوم النظام برفع أو مشاركة أي من بيانات معاملاتك التجارية أو مبيعاتك مع أي خوادم خارجية أو أطراف ثالثة دون إذنك وموافقتك الصريحة.</li>
+<li><strong>ملكية البيانات:</strong> كافة السجلات والمعاملات التجارية التي يتم إدخالها في النظام هي ملكية حصرية وخاصة للمنشأة والمستخدم.</li>
+</ul>
+</div>
+
+<div class="privacy-section">
+<h2>3. الصلاحيات والأذونات المطلوبة (App Permissions)</h2>
+<p>
+يطلب النظام فقط الأذونات الضرورية واللازمة لتشغيل الوظائف الأساسية للمنشأة:
+</p>
+<ul>
+<li><strong>صلاحية التخزين والملفات (Storage Access):</strong> لحفظ قاعدة البيانات محلياً، وتصدير التقارير (PDF / Excel)، وإنشاء واسترجاع النسخ الاحتياطية (Backup).</li>
+<li><strong>صلاحية الطابعات والملحقات (Printer &amp; Peripheral Access):</strong> للتواصل مع طابعات الفواتير الحرارية، طابعات الباركود، وقارئات الباركود الموصلة بالجهاز.</li>
+<li><strong>صلاحية الشبكة المحلية (Local Network):</strong> لتمكين الاتصال بين نقاط البيع والأجهزة المرتبطة داخل نفس الشبكة الداخلية للمحل دون اتصال بالإنترنت الخارجي.</li>
+<li><strong>صلاحية الكاميرا (إن وجدت):</strong> تُستخدم فقط لمسح وقراءة أكواد الباركود و QR للمنتجات عبر الكاميرا عند الطلب.</li>
+</ul>
+</div>
+
+<div class="privacy-section">
+<h2>4. النسخ الاحتياطي وأمان البيانات (Backup &amp; Security)</h2>
+<ul>
+<li>يوفر النظام آليات لإنشاء نسخ احتياطية مشفرة محلياً أو على وسائط تخزين خارجية يحددها المستخدم.</li>
+<li>المستخدم هو المسؤول عن الاحتفاظ بنسخه الاحتياطية في مكان آمن لضمان استمرارية عمل منشأته.</li>
+<li>يتم تطبيق معايير التشفير القياسية لحماية كلمات المرور وبيانات الجلسات المحلية.</li>
+</ul>
+</div>
+
+<div class="privacy-section">
+<h2>5. مشاركة البيانات مع أطراف ثالثة (Third-Party Sharing)</h2>
+<p>
+<strong>نحن لا نبيع، ولا نؤجر، ولا نشارك أي بيانات تجارية أو شخصية مع أي جهة أو طرف ثالث.</strong> لا يحتوي النظام على أي برمجيات تتبع إعلاني أو تحليلات تنتهك خصوصية وسرية أعمالك.
+</p>
+</div>
+
+<div class="privacy-section">
+<h2>6. حقوق المستخدم في إدارة وحذف البيانات</h2>
+<ul>
+<li>يحق للمستخدم تصدير كافة بياناته وسجلاته في أي وقت بصيغ قياسية.</li>
+<li>يحق للمستخدم مسح أو تصفير أو حذف قاعدة البيانات بالكامل من جهازه متى رغب في ذلك.</li>
+<li>لا يتم الاحتفاظ بأي بقايا للبيانات المحذوفة خارج نطاق الجهاز المحلي.</li>
+</ul>
+</div>
+
+<div class="privacy-section">
+<h2>7. التعديلات على سياسة الخصوصية</h2>
+<p>
+قد نقوم بتحديث سياسة الخصوصية هذه من حين لآخر لتتوافق مع التحديثات التقنية أو التنظيمية. يتم نشر أي تعديل على هذه الصفحة مع تحديث تاريخ "آخر تحديث".
+</p>
+</div>
+
+<div class="privacy-section">
+<h2>8. التواصل والدعم الفني</h2>
+<p>
+إذا كان لديك أي استفسار أو تساؤل بخصوص سياسة الخصوصية أو حماية البيانات في نظام طوق المحلي، يمكنك التواصل معنا:
+</p>
+<div class="contact-box">
+<p style="margin:0 0 6px;"><strong>الجهة المطورة:</strong> مؤسسة منارات العصر للحلول البرمجية</p>
+<p style="margin:0 0 6px;"><strong>البريد الإلكتروني للدعم:</strong> support@manarat-elasr.com</p>
+<p style="margin:0;"><strong>النظام:</strong> طوق المحلي (نظام إدارة نقاط البيع والأنشطة التجارية)</p>
+</div>
+</div>
+
+</article>
+</main>
+
+<footer class="footer">
+طوق المحلي — جميع الحقوق محفوظة © مؤسسة منارات العصر
+</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
