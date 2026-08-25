@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<meta content="سياسة الخصوصية وحماية البيانات لتطبيق ونظام طوق المحلي" name="description"/>
-<title>سياسة الخصوصية — طوق المحلي</title>
+<meta content="سياسة الخصوصية وحماية البيانات لتطبيق طوق المحلي (Tog Offline) المعتمدة لمتجر Google Play" name="description"/>
+<title>سياسة الخصوصية — تطبيق طوق المحلي (Tog Offline)</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -63,7 +63,20 @@
   margin: 8px 0 12px;
 }
 .privacy-section li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+.perm-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+.perm-card strong {
+  color: #095F64;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
 }
 .contact-box {
   background: #f8fafc;
@@ -72,6 +85,12 @@
   padding: 18px 20px;
   margin-top: 16px;
 }
+.contact-box p {
+  margin: 0 0 8px;
+}
+.contact-box p:last-child {
+  margin-bottom: 0;
+}
 </style>
 </head>
 <body class="page-tawq-local">
@@ -79,7 +98,7 @@
 <div class="wrap nav" style="justify-content:space-between;">
 <div class="brand" style="cursor:default;">
 <span class="logo" style="background:#095F64;color:#fff;">ط</span>
-<span><strong>طوق المحلي</strong><small>سياسة الخصوصية وحماية البيانات</small></span>
+<span><strong>طوق المحلي (Tog Offline)</strong><small>سياسة الخصوصية وحماية البيانات</small></span>
 </div>
 <div class="nav-actions">
 <button class="print-btn" onclick="window.print()" title="طباعة أو تصدير بصيغة PDF">
@@ -97,84 +116,88 @@
 <main class="wrap">
 <article class="privacy-paper">
 <div class="privacy-cover">
-<span class="privacy-badge">وثيقة رسمية معتمدة</span>
-<h1>سياسة الخصوصية وحماية البيانات — طوق المحلي</h1>
-<p>آخر تحديث: 25 أغسطس 2026 | الإصدار: 1.0</p>
+<span class="privacy-badge">وثيقة رسمية معتمدة لمتجر التطبيقات</span>
+<h1>سياسة الخصوصية — تطبيق طوق المحلي (Tog Offline)</h1>
+<p>تاريخ آخر تحديث: 25 أغسطس 2026</p>
 </div>
 
 <div class="privacy-section">
-<h2>1. مقدمة</h2>
 <p>
-تلتزم <strong>مؤسسة منارات العصر</strong> بحماية خصوصية وأمان بيانات مستخدمي نظام وتطبيق <strong>طوق المحلي</strong>. توضح هذه السياسة كيفية التعامل مع البيانات والمعلومات أثناء استخدام النظام، والتأكيد على التزامنا الكامل بمبادئ الأمان والسرية التامة لبيانات الأنشطة التجارية.
+تلتزم <strong>مؤسسة منارات العصر</strong> بحماية خصوصية وأمان بيانات مستخدمي تطبيق <strong>طوق المحلي (Tog Offline)</strong>. توضح هذه السياسة كيفية تعامل التطبيق مع بياناتك وأسباب طلب الأذونات على جهازك.
 </p>
 </div>
 
 <div class="privacy-section">
-<h2>2. طبيعة النظام والبيانات المحلية (Local-First Architecture)</h2>
-<p>
-يعمل نظام <strong>طوق المحلي</strong> بنظام المعالجة والتخزين المحلي المستقل (Offline Local-First Storage):
-</p>
+<h2>1. طبيعة التطبيق وتخزين البيانات</h2>
 <ul>
-<li><strong>التخزين المحلي الكامل:</strong> يتم تخزين كافة بيانات المبيعات، الفواتير، المنتجات، العملاء، والمخزون محلياً على جهاز المستخدم داخل قاعدة بيانات محلية آمنة (SQLite).</li>
-<li><strong>استقلالية البيانات:</strong> لا يقوم النظام برفع أو مشاركة أي من بيانات معاملاتك التجارية أو مبيعاتك مع أي خوادم خارجية أو أطراف ثالثة دون إذنك وموافقتك الصريحة.</li>
-<li><strong>ملكية البيانات:</strong> كافة السجلات والمعاملات التجارية التي يتم إدخالها في النظام هي ملكية حصرية وخاصة للمنشأة والمستخدم.</li>
+<li>تطبيق <strong>طوق المحلي</strong> هو نظام نقطة بيع وإدارة محاسبية ومخزون يعمل <strong>محلياً بالكامل (Offline)</strong> على جهازك.</li>
+<li><strong>لا يتم إرسال أو مزامنة أو تخزين أي من بيانات مبيعاتك، منتجاتك، عملائك، أو تقاريرك المالية على أي خوادم خارجية (Servers) أو مشاركتها مع أطراف ثالثة.</strong></li>
+<li>جميع البيانات وقواعد البيانات المحاسبية تُحفظ وتُدار مشفرة داخل الذاكرة الداخلية لجهازك فقط، وتقع مسؤولية حفظ النسخ الاحتياطية وإدارتها على عاتق المستخدم.</li>
 </ul>
 </div>
 
 <div class="privacy-section">
-<h2>3. الصلاحيات والأذونات المطلوبة (App Permissions)</h2>
+<h2>2. الأذونات المطلوبة وأسباب استخدامها</h2>
+<p>يطلب التطبيق بعض الأذونات الضرورية لتشغيل الوظائف الأساسية لنقطة البيع:</p>
+
+<div class="perm-card">
+<strong>الكاميرا (Camera Permission):</strong>
+<p style="margin:0;"><strong>السبب:</strong> تُستخدم فقط لمسح الباركود ورموز الاستجابة السريعة (QR Codes) للمنتجات والفواتير بسرعة أثناء عمليات البيع والإرجاع. التطبيق لا يقوم بحفظ أو تسجيل أي صور شخصية.</p>
+</div>
+
+<div class="perm-card">
+<strong>البلوتوث والأجهزة القريبة (Bluetooth &amp; Nearby Devices):</strong>
+<p style="margin:0;"><strong>السبب:</strong> للبحث والاتصال بطابعات الفواتير الحرارية وطابعات ملصقات الباركود اللاسلكية المتوافقة.</p>
+</div>
+
+<div class="perm-card">
+<strong>الموقع الجغرافي (Location Permission):</strong>
+<p style="margin:0;"><strong>السبب:</strong> يتطلب نظام أندرويد إذن الموقع للبحث عن أجهزة البلوتوث القريبة (Bluetooth BLE Scanning) في بعض إصدارات أندرويد. التطبيق لا يتتبع ولا يسجل موقعك الجغرافي إطلاقاً.</p>
+</div>
+
+<div class="perm-card">
+<strong>التخزين والملفات (Storage &amp; Files Permission):</strong>
+<p style="margin:0;"><strong>السبب:</strong> للسماح بإنشاء واستيراد النسخ الاحتياطية (Backups) وحفظ ملفات الفواتير والتقارير بصيغة PDF على جهازك لطباعتها أو مشاركتها عند رغبتك.</p>
+</div>
+</div>
+
+<div class="privacy-section">
+<h2>3. مشاركة البيانات مع أطراف ثالثة</h2>
 <p>
-يطلب النظام فقط الأذونات الضرورية واللازمة لتشغيل الوظائف الأساسية للمنشأة:
+نحن <strong>لا نبيع، ولا نؤجر، ولا نشارك</strong> أي معلومات أو بيانات متعلقة بنشاطك التجاري أو استخدامك للتطبيق مع أي جهة خارجية أو شركات إعلانية.
 </p>
+</div>
+
+<div class="privacy-section">
+<h2>4. أمان البيانات والنسخ الاحتياطي</h2>
 <ul>
-<li><strong>صلاحية التخزين والملفات (Storage Access):</strong> لحفظ قاعدة البيانات محلياً، وتصدير التقارير (PDF / Excel)، وإنشاء واسترجاع النسخ الاحتياطية (Backup).</li>
-<li><strong>صلاحية الطابعات والملحقات (Printer &amp; Peripheral Access):</strong> للتواصل مع طابعات الفواتير الحرارية، طابعات الباركود، وقارئات الباركود الموصلة بالجهاز.</li>
-<li><strong>صلاحية الشبكة المحلية (Local Network):</strong> لتمكين الاتصال بين نقاط البيع والأجهزة المرتبطة داخل نفس الشبكة الداخلية للمحل دون اتصال بالإنترنت الخارجي.</li>
-<li><strong>صلاحية الكاميرا (إن وجدت):</strong> تُستخدم فقط لمسح وقراءة أكواد الباركود و QR للمنتجات عبر الكاميرا عند الطلب.</li>
+<li>بياناتك مشفرة ومحفوظة محلياً على جهازك.</li>
+<li>يوفر التطبيق ميزة "النسخ الاحتياطي" لتمكينك من حفظ نسخة من بياناتك على ذاكرة الجهاز أو وسائط التخزين الخارجية لحمايتها في حال تغيير أو فقدان الجهاز.</li>
+<li>عند قيامك بإلغاء تثبيت التطبيق، سيتم حذف قاعدة البيانات المحلية المخزنة داخل مجلد التطبيق وفقاً لسياسات نظام أندرويد ما لم تقم بإنشاء نسخة احتياطية مسبقاً.</li>
 </ul>
 </div>
 
 <div class="privacy-section">
-<h2>4. النسخ الاحتياطي وأمان البيانات (Backup &amp; Security)</h2>
-<ul>
-<li>يوفر النظام آليات لإنشاء نسخ احتياطية مشفرة محلياً أو على وسائط تخزين خارجية يحددها المستخدم.</li>
-<li>المستخدم هو المسؤول عن الاحتفاظ بنسخه الاحتياطية في مكان آمن لضمان استمرارية عمل منشأته.</li>
-<li>يتم تطبيق معايير التشفير القياسية لحماية كلمات المرور وبيانات الجلسات المحلية.</li>
-</ul>
-</div>
-
-<div class="privacy-section">
-<h2>5. مشاركة البيانات مع أطراف ثالثة (Third-Party Sharing)</h2>
+<h2>5. خصوصية الأطفال</h2>
 <p>
-<strong>نحن لا نبيع، ولا نؤجر، ولا نشارك أي بيانات تجارية أو شخصية مع أي جهة أو طرف ثالث.</strong> لا يحتوي النظام على أي برمجيات تتبع إعلاني أو تحليلات تنتهك خصوصية وسرية أعمالك.
+التطبيق موجه لإدارة الأعمال والأنشطة التجارية ولا يستهدف أو يجمع أي بيانات من الأطفال دون سن 13 عاماً.
 </p>
 </div>
 
 <div class="privacy-section">
-<h2>6. حقوق المستخدم في إدارة وحذف البيانات</h2>
-<ul>
-<li>يحق للمستخدم تصدير كافة بياناته وسجلاته في أي وقت بصيغ قياسية.</li>
-<li>يحق للمستخدم مسح أو تصفير أو حذف قاعدة البيانات بالكامل من جهازه متى رغب في ذلك.</li>
-<li>لا يتم الاحتفاظ بأي بقايا للبيانات المحذوفة خارج نطاق الجهاز المحلي.</li>
-</ul>
-</div>
-
-<div class="privacy-section">
-<h2>7. التعديلات على سياسة الخصوصية</h2>
+<h2>6. التعديلات على سياسة الخصوصية</h2>
 <p>
-قد نقوم بتحديث سياسة الخصوصية هذه من حين لآخر لتتوافق مع التحديثات التقنية أو التنظيمية. يتم نشر أي تعديل على هذه الصفحة مع تحديث تاريخ "آخر تحديث".
+قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر لمواكبة التحديثات البرمجية أو المتطلبات القانونية. سيتم نشر أي تغييرات داخل هذه الصفحة مع تحديث تاريخ السريان.
 </p>
 </div>
 
 <div class="privacy-section">
-<h2>8. التواصل والدعم الفني</h2>
-<p>
-إذا كان لديك أي استفسار أو تساؤل بخصوص سياسة الخصوصية أو حماية البيانات في نظام طوق المحلي، يمكنك التواصل معنا:
-</p>
+<h2>7. التواصل والدعم الفني</h2>
+<p>إذا كانت لديك أي استفسارات أو أسئلة حول سياسة الخصوصية أو التطبيق، يسعدنا تواصلك معنا عبر:</p>
 <div class="contact-box">
-<p style="margin:0 0 6px;"><strong>الجهة المطورة:</strong> مؤسسة منارات العصر للحلول البرمجية</p>
-<p style="margin:0 0 6px;"><strong>البريد الإلكتروني للدعم:</strong> support@manarat-elasr.com</p>
-<p style="margin:0;"><strong>النظام:</strong> طوق المحلي (نظام إدارة نقاط البيع والأنشطة التجارية)</p>
+<p><strong>البريد الإلكتروني:</strong> <a href="mailto:support@manarat.sa" style="color:#095F64;direction:ltr;display:inline-block;">support@manarat.sa</a></p>
+<p><strong>الموقع الإلكتروني:</strong> <a href="https://manarat.sa" target="_blank" rel="noopener noreferrer" style="color:#095F64;direction:ltr;display:inline-block;">https://manarat.sa</a></p>
+<p><strong>الجهة المطورة:</strong> مؤسسة منارات العصر</p>
 </div>
 </div>
 
@@ -182,7 +205,7 @@
 </main>
 
 <footer class="footer">
-طوق المحلي — جميع الحقوق محفوظة © مؤسسة منارات العصر
+طوق المحلي (Tog Offline) — جميع الحقوق محفوظة © مؤسسة منارات العصر
 </footer>
 <script src="../../assets/js/site.js"></script>
 </body>
