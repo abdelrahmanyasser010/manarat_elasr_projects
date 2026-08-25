@@ -4,7 +4,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
-<title>متاجر طوق — وثيقة التكامل الفني المعتمدة</title>
+<title>وثيقة التكامل الفني — منصة متاجر طوق</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
@@ -13,7 +13,7 @@
 .code-block {
   background: #1e293b;
   color: #e2e8f0;
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 14px 16px;
   font-family: 'Courier New', Courier, monospace;
   font-size: 13px;
@@ -56,168 +56,153 @@
 
 <article class="report-paper">
 <div class="report-cover">
-<div class="cover-mark">متاجر طوق — وثيقة التكامل الفني المعتمدة</div>
-<h1>التكامل بين تطبيق Flutter والمتجر والـBackend</h1>
-<p>تحويل المتجر الحالي إلى تطبيق Mobile WebView باستخدام Flutter، مع إضافة الوظائف الأصلية للهاتف المطلوبة فقط، مع الحفاظ على المتجر والـBackend الحاليين كمصدر أساسي لمنطق العمل.</p>
+<div class="cover-mark">متاجر طوق — المواصفات الفنية</div>
+<h1>وثيقة التكامل الفني بين تطبيق Flutter والمتجر والـ Backend</h1>
+<p>مواصفات ربط وتكامل المتجر الإلكتروني الحالي مع تطبيق Mobile WebView باستخدام Flutter، مع توثيق بروتوكول Native Bridge ونظام الإشعارات ومسارات التنقل.</p>
 </div>
 
 <div class="report-body">
 
-<div class="risk" style="background:#e8f5e9!important;color:#1b5e20!important;border-right-color:#81c784!important;margin-bottom:20px;border-right:4px solid #2e7d32!important">
-<strong>الحالة:</strong> نسخة تنفيذية قابلة للاعتماد والبدء.<br/>
-<strong>نوع التطبيق:</strong> Flutter Native Shell + WebView &bull; <strong>المتجر:</strong> موجود ويعمل بالفعل &bull; <strong>الـBackend:</strong> موجود ويعمل بالفعل.
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>حالة الوثيقة</span><strong>نسخة تنفيذية معتمدة</strong></div>
+<div class="report-summary-box"><span>نمط التطبيق</span><strong>Flutter Shell + WebView</strong></div>
+<div class="report-summary-box"><span>الأنظمة القائمة</span><strong>المتجر والـ Backend يعملان بالفعل</strong></div>
+<div class="report-summary-box"><span>بروتوكول التواصل</span><strong>JSON Native Bridge</strong></div>
 </div>
 
 <!-- Section 1 -->
 <section>
 <h2>1. نطاق المشروع</h2>
 <div class="intro">
-المشروع لا يتضمن إعادة بناء المتجر أو الـBackend.<br/>
-المتجر الحالي سيستمر في العمل بشكل طبيعي من خلال المتصفح، وسيتم تشغيل نفس المتجر داخل تطبيق Flutter باستخدام WebView.<br/>
-يتم إضافة طبقة <strong>Native Shell</strong> و<strong>Native Bridge</strong> بين الموقع وتطبيق Flutter، بحيث يستطيع الموقع طلب وظائف الهاتف الأصلية عند الحاجة بدون إعادة تنفيذ منطق المتجر داخل Flutter.
+المشروع لا يتضمن إعادة بناء المتجر أو الـ Backend القائم. يستمر المتجر الحالي في العمل عبر متصفحات الويب بصورة طبيعية، مع تشغيله داخل تطبيق Flutter كـ WebView، وإضافة طبقة Native Shell و Native Bridge لتمكين الموقع من طلب وظائف الهاتف الأساسية عند الحاجة دون تكرار كتابة منطق العمل (Business Logic).
 </div>
 
 <div class="block" style="margin-top:14px">
-<h3>الأنظمة الموجودة بالفعل ولا يتم إعادة بنائها 🔒</h3>
+<h3>الأنظمة القائمة المستمرة في العمل (لا يُعاد بناؤها)</h3>
 <div class="two" style="margin-top:8px">
 <div>
 <ul>
-<li>تسجيل الدخول.</li>
-<li>إدارة المستخدمين والجلسات.</li>
-<li>المنتجات والأقسام والأسعار.</li>
-<li>السلة والطلبات.</li>
-<li>نماذج الشراء والدفع.</li>
-<li>الـAPIs الحالية.</li>
+<li>تسجيل الدخول وإدارة المستخدمين والجلسات.</li>
+<li>إدارة وعرض المنتجات والأقسام والأسعار.</li>
+<li>سلة المشتريات ودورة إنشاء الطلبات.</li>
+<li>نماذج الشراء وبوابات الدفع الإلكتروني.</li>
 </ul>
 </div>
 <div>
 <ul>
-<li>نظام رفع الملفات الحالي.</li>
-<li>منطق المتجر وقاعدة البيانات.</li>
-<li>الخدمات الحالية للـBackend.</li>
-<li>العمليات التجارية الحالية.</li>
+<li>الـ APIs الحالية وخدمات الـ Backend.</li>
+<li>نظام وآليات رفع وتخزين الملفات الحالي.</li>
+<li>قاعدة البيانات والعمليات التجارية للمتجر.</li>
 </ul>
 </div>
 </div>
 </div>
 
-<h3 style="margin-top:16px">المبدأ المعماري:</h3>
+<h3 style="margin-top:16px">توزيع المسؤوليات المعمارية:</h3>
 <div class="flow" style="grid-template-columns:repeat(auto-fit, minmax(220px, 1fr))">
-<div><strong>Web / Backend</strong> = Business Logic + Store UI + Upload + Commerce</div>
-<div><strong>Flutter</strong> = WebView Shell + Native Capabilities + Bridge</div>
-<div><strong>App Factory</strong> = Branding + Configuration + Build Automation</div>
+<div><strong>Web &amp; Backend</strong>: منطق التجارة الإلكترونية، واجهة المتجر، رفع الملفات، قواعد البيانات.</div>
+<div><strong>Flutter</strong>: حاوية التطبيق (WebView Shell)، واجهة الـ Bridge، ووظائف الهاتف الأساسية.</div>
+<div><strong>App Factory</strong>: الهوية البصرية، ملفات الإعدادات، وأتمتة بناء النسخ (CI/CD).</div>
 </div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)">ولا يتم نقل منطق المنتجات أو السلة أو الدفع أو الـAuthentication أو الـUpload إلى Flutter.</p>
 </section>
 
 <!-- Section 2 -->
 <section>
-<h2>2. مسؤوليات كل طرف</h2>
+<h2>2. مسؤوليات التطوير المشتركة</h2>
 
 <div class="two">
 <div class="mini">
-<h3>أولًا: مسؤوليات Flutter 📱</h3>
+<h3>مسؤوليات مطور التطبيق (Flutter)</h3>
 <ul>
-<li>إنشاء تطبيق WebView وتحميل المتجر داخله.</li>
-<li>إنشاء وتشغيل Native Bridge مركزي.</li>
-<li>تنفيذ الوظائف Native المطلوبة فقط.</li>
-<li>إدارة أذونات نظام التشغيل عند الحاجة.</li>
-<li>التعامل مع اختيار الملفات والكاميرا عند الحاجة.</li>
-<li>فتح نافذة المشاركة الأصلية.</li>
-<li>استقبال إشعارات FCM وإدارة FCM Token ودورة تحديثه.</li>
-<li>التعامل مع الضغط على الإشعارات وفتح المسار المطلوب داخل WebView.</li>
-<li>دعم Android App Links في نطاق Android MVP.</li>
-<li>إدارة حالات Loading / Offline / Error / Retry.</li>
-<li>إدارة Back Navigation و Internal / External URL Navigation.</li>
-<li>إدارة Downloads وFile Chooser compatibility.</li>
-<li>الحفاظ على Cookies وLocal Storage والجلسة.</li>
-<li>حماية الـBridge والتحقق من مصدر الرسائل والـPayload والـAction.</li>
-<li>توفير معلومات إصدار الـBridge والـCapabilities للـWeb.</li>
+<li>بناء تطبيق الـ Shell وتضمين محرك الـ WebView لتحميل المتجر.</li>
+<li>تطوير وإدارة واجهة الـ Native Bridge المركزية.</li>
+<li>تنفيذ الوظائف الأصلية للهاتف المطلوبة وإدارة طلب الصلاحيات (Permissions).</li>
+<li>التعامل مع الكاميرا واختيار الملفات ومشاركة الروابط.</li>
+<li>تهيئة واستقبال إشعارات Firebase FCM وتوجيه المستخدم للمسار المطلوب.</li>
+<li>دعم روابط Android App Links ضمن نطاق الـ MVP.</li>
+<li>معالجة حالات التحميل والانقطاع وإعادة المحاولة (Loading / Offline / Retry).</li>
+<li>إدارة التنقل والزر الرجوع (Back Navigation) والروابط الخارجية.</li>
+<li>الحفاظ على الكوكيز والجلسات والتخزين المحلي (Local Storage).</li>
+<li>التحقق الأمني من مصدر الرسائل (Origin Validation) وصحة البيانات المرسلة.</li>
+<li>توفير بيانات الإصدار والميزات المدعومة عبر <code>bridge_info</code>.</li>
 </ul>
 </div>
 
 <div class="mini">
-<h3>ثانيًا: مسؤوليات Web / Backend 💻</h3>
-<p><strong>Web:</strong></p>
+<h3>مسؤوليات مطور الويب والباك إند (Web / Backend)</h3>
+<p><strong>جانب الـ Web:</strong></p>
 <ul>
-<li>إضافة كود التكامل مع <code>NativeBridge</code>.</li>
-<li>فحص وجود الـBridge قبل استدعائه، وفحص الـCapabilities قبل الاعتماد على Native feature.</li>
-<li>استخدام Web fallback إذا كانت الميزة غير مدعومة في إصدار التطبيق الحالي.</li>
-<li>استدعاء الوظيفة Native المطلوبة عند الحاجة واستقبال النتيجة واستخدامها بالواجهة.</li>
-<li>الحفاظ على نظام المتجر الحالي ونظام رفع الملفات الحالي.</li>
-<li>التأكد من عمل صفحات المتجر داخل WebView ومعالجة أي مشاكل Web محددة تظهر داخلها.</li>
+<li>تضمين دوال استدعاء الـ <code>NativeBridge</code> في الواجهة.</li>
+<li>فحص توفر الـ Bridge وقراءة ميزاته قبل الاستدعاء، مع توفير البديل التقليدي (Fallback) في المتصفحات العادية.</li>
+<li>استقبال نتائج الأوامر واستخدامها داخل الواجهة الحالية.</li>
+<li>استمرار استخدام آليات رفع الملفات المعتمدة حالياً دون تغيير.</li>
+<li>التأكد من التجاوب التام واستقرار الصفحات داخل بيئة الـ WebView.</li>
 </ul>
-<p style="margin-top:10px"><strong>Backend:</strong></p>
+<p style="margin-top:10px"><strong>جانب الـ Backend:</strong></p>
 <ul>
-<li>إضافة أو تعديل دعم تسجيل FCM Token إذا لم يكن موجودًا بالفعل.</li>
-<li>ربط الـFCM Token بالـinstallation والمستخدم عند الحاجة، ودعم تحديث Token عند تغيّره.</li>
-<li>إرسال FCM Notifications بالـPayload المتفق عليه وتمرير المسار المطلوب فتحه داخل WebView.</li>
-<li>توفير أي إعدادات Web مطلوبة لدعم Android App Links عند اعتماد دومين المتجر.</li>
+<li>إضافة أو تعديل Endpoint تسجيل وحفظ الـ FCM Token وربطه بالـ installation والمستخدم.</li>
+<li>تحديث الـ Token عند تغييره دورياً.</li>
+<li>إرسال الإشعارات بالهيكل المتفق عليه وتمرير مسار الـ URL الداخلي.</li>
+<li>توفير ملف <code>assetlinks.json</code> على الدومين لدعم Android App Links.</li>
 </ul>
-<div class="note" style="margin-top:8px">
-<strong>ملاحظة حاسمة:</strong> لا يوجد مطلوب لإعادة بناء أي جزء من الـBackend الحالي.
-</div>
 </div>
 </div>
 </section>
 
 <!-- Section 3 -->
 <section>
-<h2>3. طريقة عمل التطبيق</h2>
+<h2>3. آلية عمل وتشغيل التطبيق</h2>
 <div class="flow" style="margin-bottom:14px">
-<div><strong>Flutter Application</strong></div>
-<div><strong>Native Shell</strong></div>
-<div><strong>WebView</strong></div>
-<div><strong>Current Web Store</strong></div>
+<div>تطبيق Flutter</div>
+<div>Native Shell</div>
+<div>WebView Engine</div>
+<div>المتجر الإلكتروني القائم</div>
 </div>
 
-<p>وعندما يحتاج الموقع إلى وظيفة Native:</p>
+<p>دورة تنفيذ الأوامر المشتركة:</p>
 <div class="flow" style="margin-bottom:14px">
-<div>Web</div>
+<div>المتجر (Web)</div>
 <div>NativeBridge</div>
-<div>Flutter</div>
-<div>Native API</div>
-<div>Result</div>
-<div>Web</div>
+<div>تطبيق Flutter</div>
+<div>وظائف الهاتف (Native API)</div>
+<div>إرجاع النتيجة</div>
+<div>المتجر (Web)</div>
 </div>
 
 <div class="mini">
-<h3>مثال دورة التقاط صورة:</h3>
+<h3>مثال: دورة التقاط صورة عبر الكاميرا</h3>
 <div class="flow">
-<div>User taps "Capture image" in Web Store</div>
-<div>Web requests <code>open_camera</code></div>
-<div>Flutter validates request &amp; requests permission if needed</div>
-<div>Native Camera</div>
-<div>Result returned through approved bridge mechanism</div>
-<div>Web continues using existing Upload flow</div>
-<div>Existing Backend API</div>
+<div>المستخدم يضغط "التقاط صورة" داخل المتجر</div>
+<div>المتجر يستدعي الأمر <code>open_camera</code></div>
+<div>التطبيق يتحقق من الطلب ويطلب إذن الكاميرا إذا تطلب الأمر</div>
+<div>فتح الكاميرا والتقاط الصورة</div>
+<div>التطبيق يرجع نتيجة الملف للمتجر عبر الـ Bridge</div>
+<div>المتجر يرفع الصورة عبر الـ API الحالي بالباك إند</div>
 </div>
 </div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)">Flutter لا ينشئ Upload API جديدًا، ولا ينقل Upload business logic من الـWeb.</p>
 </section>
 
 <!-- Section 4 -->
 <section>
-<h2>4. تشغيل الموقع داخل وخارج التطبيق</h2>
+<h2>4. بيئة التشغيل المزدوجة (Dual-Mode Operation)</h2>
 <div class="two">
 <div class="mini">
-<h3>عند فتح الموقع في Browser</h3>
-<p>لا يوجد <code>NativeBridge</code>، ويجب أن يستمر الموقع في العمل باستخدام وظائف الويب الطبيعية.</p>
+<h3>التشغيل عبر المتصفحات العادية (Browser)</h3>
+<p>لا يوجد كائن <code>NativeBridge</code>، وبالتالي يعمل المتجر بآلياته وخصائصه الطبيعية للويب دون أي تغيير.</p>
 </div>
 <div class="mini">
-<h3>عند فتح الموقع داخل التطبيق</h3>
-<p>يصبح <code>window.NativeBridge</code> متاحًا. لكن يجب على الـWeb عدم افتراض أن كل Action موجودة في كل إصدار من التطبيق، لذلك يتم أولًا فحص إمكانات الـBridge.</p>
+<h3>التشغيل داخل تطبيق الموبايل (WebView)</h3>
+<p>يتوفر كائن <code>window.NativeBridge</code> في الصفحة، ويتحقق المتجر من الميزات المتاحة أولاً قبل تفعيل الأوامر الأصلية.</p>
 </div>
 </div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)"><strong>لا يتم إنشاء نسخة منفصلة من المتجر للتطبيق.</strong></p>
 </section>
 
 <!-- Section 5 -->
 <section>
-<h2>5. Native Bridge Contract</h2>
-<p>يتم استخدام Contract موحد بين Flutter والـWeb. الـWeb لا يعتمد على تفاصيل تنفيذ Flutter الداخلية، ويتعامل فقط مع البروتوكول المعلن.</p>
+<h2>5. بروتوكول التواصل (Native Bridge Contract)</h2>
+<p>اعتماد بروتوكول JSON موحد ومستقل عن التفاصيل التنفيذية الداخلية لمكتبة الـ WebView في Flutter.</p>
 
-<h3>Request</h3>
+<h3>هيكل الطلب من الـ Web إلى التطبيق (Request):</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -227,7 +212,7 @@
 }
 </div>
 
-<h3>Success Response</h3>
+<h3>هيكل الاستجابة الناجحة (Success Response):</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -239,7 +224,7 @@
 }
 </div>
 
-<h3>Error Response</h3>
+<h3>هيكل الاستجابة في حالة الخطأ (Error Response):</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -249,7 +234,7 @@
 &nbsp;&nbsp;<span class="k">"data"</span>: <span class="b">null</span>,<br/>
 &nbsp;&nbsp;<span class="k">"error"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"code"</span>: <span class="s">"ERROR_CODE"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"message"</span>: <span class="s">"Error description"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"message"</span>: <span class="s">"وصف الخطأ التقني"</span><br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
@@ -257,16 +242,14 @@
 
 <!-- Section 6 -->
 <section>
-<h2>6. Bridge Capability Negotiation</h2>
-<div class="intro">
-هذه وظيفة Core وليست اختيارية. يجب أن يستطيع الـWeb معرفة إصدار الـBridge والوظائف المتاحة قبل الاعتماد عليها.
-</div>
+<h2>6. الاستعلام عن ميزات وإصدار الـ Bridge (Capability Negotiation)</h2>
+<p>وظيفة أساسية تتيح للـ Web التحقق من إصدار الـ Bridge وقائمة الأوامر المدعومة لضمان التوافق مع الإصدارات المختلفة:</p>
 
 <div class="code-block">
 <span class="k">Action:</span> <span class="s">"bridge_info"</span>
 </div>
 
-<h3>مثال Response:</h3>
+<h3>نموذج الاستجابة:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -287,23 +270,14 @@
 &nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
 }
 </div>
-
-<h3>قاعدة التوافق:</h3>
-<div class="flow">
-<div>Web requests feature</div>
-<div>Check <code>bridge_info / supported_actions</code></div>
-<div>Supported? &rarr; <strong>Yes:</strong> Use Native feature | <strong>No:</strong> Use Web fallback</div>
-</div>
-<p style="font-size:12px;color:var(--muted)">أي Web update يستخدم Native capability جديدة يجب أن يكون Backward Compatible مع الإصدارات القديمة من التطبيق.</p>
 </section>
 
 <!-- Section 7 -->
 <section>
-<h2>7. استدعاء الوظائف من Web</h2>
+<h2>7. دالة الاستدعاء المرجعية في جانب الـ Web</h2>
 <div class="code-block">
 <span class="k">function</span> callNativeBridge(action, payload = {}) {<br/>
 &nbsp;&nbsp;<span class="k">const</span> requestId = <span class="s">"req_"</span> + crypto.randomUUID();<br/>
-<br/>
 &nbsp;&nbsp;<span class="k">const</span> request = {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">version</span>: <span class="n">1</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">action</span>,<br/>
@@ -311,48 +285,39 @@
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">payload</span><br/>
 &nbsp;&nbsp;};<br/>
 <br/>
-&nbsp;&nbsp;<span class="k">if</span> (!window.NativeBridge) {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">return</span>;<br/>
+&nbsp;&nbsp;<span class="k">if</span> (window.NativeBridge &amp;&amp; <span class="k">typeof</span> window.NativeBridge.postMessage === <span class="s">'function'</span>) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;window.NativeBridge.postMessage(JSON.stringify(request));<br/>
 &nbsp;&nbsp;}<br/>
-<br/>
-&nbsp;&nbsp;window.NativeBridge.postMessage(<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;JSON.stringify(request)<br/>
-&nbsp;&nbsp;);<br/>
 }
 </div>
-<p style="font-size:12px;color:var(--muted)">الكود السابق يوضح الـContract فقط، وليس إلزامًا لطريقة تنفيذ Flutter الداخلية.</p>
 </section>
 
 <!-- Section 8 -->
 <section>
-<h2>8. الوظائف Native الأساسية — MVP</h2>
+<h2>8. نطاق الوظائف الأساسية (MVP Scope)</h2>
 <div class="two">
 <div class="block">
-<h3>المرحلة الأولى تشمل: ⚡</h3>
-<ul style="font-size:12px">
-<li><code>bridge_info</code></li>
-<li><code>share</code></li>
-<li><code>open_camera</code> عند الحاجة إلى Native camera flow مخصص.</li>
-<li><code>pick_file</code> عند الحاجة إلى Native file flow مخصص.</li>
-<li>WebView File Chooser / Upload compatibility.</li>
-<li>Permissions المرتبطة بالميزات المستخدمة.</li>
-<li>FCM Notifications &bull; Notification &rarr; Internal WebView Route.</li>
-<li>Android App Links.</li>
-<li>Navigation / Back / External URLs &bull; Downloads.</li>
-<li>Cookies / Local Storage / Session persistence.</li>
-<li>Loading / Offline / Error / Retry.</li>
+<h3>الوظائف المعتمدة في المرحلة الأولى:</h3>
+<ul>
+<li>الاستعلام عن إمكانات الـ Bridge (<code>bridge_info</code>).</li>
+<li>مشاركة الروابط والمنتجات (<code>share</code>).</li>
+<li>الكاميرا عند الحاجة (<code>open_camera</code>).</li>
+<li>اختيار الملفات (<code>pick_file</code> / File Chooser).</li>
+<li>إدارة الصلاحيات وحفظ الجلسات والكوكيز.</li>
+<li>إشعارات Firebase FCM وتوجيه المسارات الداخلية.</li>
+<li>دعم روابط Android App Links.</li>
+<li>معالجة التنقل والرجوع والانقطاع والتحميل.</li>
 </ul>
 </div>
 
 <div class="block" style="border-color:var(--burgundy)!important">
-<h3>وظائف اختيارية وليست Core في المرحلة الأولى: ⏳</h3>
-<ul style="font-size:12px">
-<li><code>get_location</code></li>
-<li><code>share_location</code></li>
-<li><code>get_device_info</code></li>
-<li><code>scan_barcode</code></li>
+<h3>وظائف مؤجلة لمراحل لاحقة (خارج الـ MVP):</h3>
+<ul>
+<li>تحديد الموقع الجغرافي ومشاركته (<code>get_location</code> / <code>share_location</code>).</li>
+<li>قراءة معلومات العتاد المتقدمة (<code>get_device_info</code>).</li>
+<li>مسح الباركود (<code>scan_barcode</code>).</li>
+<li>روابط iOS Universal Links (تؤجل لحين إطلاق نسخة iOS).</li>
 </ul>
-<p style="font-size:11px;color:var(--muted);margin-top:6px">ولا يتم تنفيذها إلا عند وجود Requirement فعلي.</p>
 </div>
 </div>
 </section>
@@ -361,29 +326,15 @@
 <section>
 <h2>9. الكاميرا — open_camera</h2>
 <div class="code-block">
-<span class="k">Action:</span> <span class="s">"open_camera"</span>
-</div>
-
-<h3>Request</h3>
-<div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
 &nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_001"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image"</span><br/>
-&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: { <span class="k">"type"</span>: <span class="s">"image"</span> }<br/>
 }
 </div>
-
-<div class="mini">
-<h3>قاعدة التنفيذ:</h3>
-<p><strong>Flutter مسؤول عن:</strong> التحقق من الطلب، طلب Camera Permission عند الحاجة، فتح الكاميرا، استلام النتيجة، وإعادة نتيجة قابلة للاستخدام بواسطة الـWeb من خلال آلية النقل المعتمدة.<br/>
-<strong>Web مسؤول عن:</strong> استخدام النتيجة واستكمال Upload عبر النظام الحالي.</p>
-</div>
-
-<div class="note" style="margin-top:12px">
-<strong>ملاحظة مهمة عن الملفات:</strong> لا يفرض هذا الـContract استخدام Base64 أو Binary أو File URL بعينه. ويتم اختيار آلية مناسبة لتقنية WebView المستخدمة، بدون نقل Upload business logic إلى Flutter. ويفضل استخدام WebView File Chooser الطبيعي متى كان كافيًا بدل تمرير ملفات كبيرة داخل رسائل JSON.
+<div class="note">
+<strong>ملاحظة تنفيذية:</strong> يتولى تطبيق Flutter فتح الكاميرا والتقاط الصورة وإرجاع النتيجة للـ Web بالآلية الأنسب لبيئة الـ WebView المستخدمة، ليتولى الـ Web رفع الصورة كالمعتاد عبر نظام الرفع القائم في الباك إند دون إنشاء API جديد للرفع في التطبيق.
 </div>
 </section>
 
@@ -391,46 +342,22 @@
 <section>
 <h2>10. اختيار الملفات — pick_file</h2>
 <div class="code-block">
-<span class="k">Action:</span> <span class="s">"pick_file"</span>
-</div>
-
-<h3>Request</h3>
-<div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
 &nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"image"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"pdf"</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;],<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<span class="s">"image"</span>, <span class="s">"pdf"</span>],<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">true</span><br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-
-<h3>التنفيذ:</h3>
-<div class="flow">
-<div>Web</div>
-<div>NativeBridge / WebView File Chooser</div>
-<div>Flutter / Native Picker</div>
-<div>Selected file(s)</div>
-<div>Web</div>
-<div>Existing Upload Flow</div>
-<div>Existing Backend API</div>
-</div>
-<p style="font-size:12px;color:var(--muted)">لا يتم إرسال ملفات كبيرة داخل JSON Base64 كقاعدة عامة. Flutter ليس مسؤولًا عن إنشاء Upload system جديد، وBackend ليس مطلوبًا منه إنشاء API جديد للملفات بسبب الـWebView.</p>
+<p style="font-size:12px;color:var(--muted)">يُفضل الاعتماد على WebView File Chooser المدمج مع المتصفح متى كان كافياً لتجنب تداول أحجام ملفات كبيرة داخل رسائل JSON.</p>
 </section>
 
 <!-- Section 11 -->
 <section>
 <h2>11. المشاركة العامة — share</h2>
-<div class="code-block">
-<span class="k">Action:</span> <span class="s">"share"</span>
-</div>
-
-<h3>Request</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
@@ -443,131 +370,59 @@
 &nbsp;&nbsp;}<br/>
 }
 </div>
-<p>Flutter يفتح Native Share Sheet. ولا تعتبر <code>share_location</code> Action أساسية مستقلة في الـMVP؛ يمكن مشاركة رابط موقع أو نص باستخدام <code>share</code> إذا كان ذلك يحقق المطلوب.</p>
+<p>يقوم تطبيق Flutter باستدعاء نافذة المشاركة الرسمية للنظام (Native Share Sheet) ليختار المستخدم التطبيق المطلوب.</p>
 </section>
 
 <!-- Section 12 -->
 <section>
-<h2>12. أذونات الجهاز</h2>
-<p>Flutter يدير أذونات نظام التشغيل المتعلقة بالوظائف المستخدمة. لكن لا يتم طلب Permissions بشكل عام أو مبكر دون حاجة.</p>
-
-<div class="flow">
-<div>Feature requested</div>
-<div>Permission required?</div>
-<div>Request minimum required permission</div>
-<div>Granted? &rarr; <strong>Yes:</strong> Execute | <strong>No:</strong> Structured error</div>
-</div>
-
-<div class="two" style="margin-top:12px">
-<div class="mini">
-<h3>أمثلة الأذونات:</h3>
+<h2>12. إدارة أذونات النظام (Permissions)</h2>
+<p>يطلب التطبيق الأذونات المتعلقة بالخاصية المطلوبة فقط وعند الاستخدام الفعلي (Just-in-time permissions):</p>
 <ul>
-<li>Camera Permission عند استخدام الكاميرا.</li>
-<li>Notification Permission عندما تتطلب المنصة ذلك.</li>
-<li>File access حسب API وطريقة File Picker المستخدمة.</li>
-<li>Location Permission فقط إذا تم اعتماد get_location.</li>
+<li>إذن الكاميرا عند تشغيل الكاميرا.</li>
+<li>إذن الإشعارات عند بدء تشغيل التنبيهات في الأنظمة المتطلبة لذلك.</li>
+<li>التعامل مع حالات القبول والرفض والرفض الدائم من الإعدادات.</li>
 </ul>
-</div>
-<div class="mini">
-<h3>الحالات التي يجب التعامل معها:</h3>
-<ul>
-<li>Granted</li>
-<li>Denied</li>
-<li>Permanently Denied</li>
-<li>Service Disabled</li>
-<li>User Cancelled</li>
-</ul>
-</div>
-</div>
 </section>
 
 <!-- Section 13 -->
 <section>
-<h2>13. WebView Runtime Contract</h2>
-<p>يعتبر WebView Shell غير مكتمل بدون دعم البنود التالية:</p>
-<div class="flow" style="grid-template-columns:repeat(auto-fit, minmax(160px, 1fr))">
-<div>JavaScript</div>
-<div>Cookies &bull; Local Storage</div>
-<div>Session persistence</div>
-<div>Internal navigation</div>
-<div>External URL handling</div>
-<div>Android Back Navigation</div>
-<div>File Chooser &bull; Downloads</div>
-<div>Loading / Offline / Server error</div>
-<div>Timeout &bull; Retry</div>
-<div>Navigation allowlist</div>
-<div>App lifecycle handling</div>
+<h2>13. مواصفات بيئة تشغيل الـ WebView</h2>
+<p>المتطلبات الإلزامية لضمان عمل المتجر بسلاسة:</p>
+<div class="two">
+<div>
+<ul>
+<li>تمكين JavaScript والكوكيز و Local Storage.</li>
+<li>استمرارية الجلسة ومنع فقدان تسجيل الدخول.</li>
+<li>دعم زر الرجوع في أندرويد (Back Button Navigation).</li>
+</ul>
 </div>
-
-<div class="two" style="margin-top:14px">
-<div class="mini">
-<h3>Android Back Navigation</h3>
-<div class="flow">
-<div>Android Back</div>
-<div>Can WebView go back? &rarr; <strong>Yes:</strong> WebView.goBack() | <strong>No:</strong> Exit / Native previous route</div>
-</div>
-</div>
-<div class="mini">
-<h3>Pending Navigation</h3>
-<p style="font-size:11px">إذا وصل Notification أو App Link قبل جاهزية الـWebView:</p>
-<div class="flow">
-<div>Incoming route</div>
-<div>WebView not ready &rarr; Store as pendingNavigation</div>
-<div>WebView ready &rarr; Open route</div>
-</div>
+<div>
+<ul>
+<li>معالجة التنزيلات ونوافذ اختيار الملفات.</li>
+<li>شاشات التحميل وانقطاع الاتصال وأخطاء السيرفر مع إمكانية إعادة المحاولة (Retry).</li>
+<li>حفظ المسار المطلوب (Pending Navigation) لفتحه فور اكتمال تحميل الـ WebView.</li>
+</ul>
 </div>
 </div>
 </section>
 
 <!-- Section 14 -->
 <section>
-<h2>14. URL Navigation Policy</h2>
-<p>يجب الفصل بين أنواع الروابط:</p>
+<h2>14. سياسة توجيه الروابط (URL Navigation Policy)</h2>
 <div class="flow">
-<div><strong>First-party store domain</strong> &rarr; WebView</div>
-<div><strong>Approved internal / checkout / auth domains</strong> &rarr; Rule-based handling</div>
-<div><strong>External HTTPS</strong> &rarr; External browser</div>
-<div><strong>tel: / mailto:</strong> &rarr; Phone / Email handler</div>
-<div><strong>Supported app scheme</strong> &rarr; External app</div>
-<div><strong>Unknown / untrusted scheme</strong> &rarr; Block</div>
-</div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)">ولا يسمح للـWebView بالتنقل إلى أي Domain غير موثوق دون Policy واضحة.</p>
-</section>
-
-<!-- Section 15 -->
-<section>
-<h2>15. الإشعارات — Firebase Cloud Messaging</h2>
-<p>يتم استخدام <strong>FCM</strong> لإرسال الإشعارات وتوجيه المستخدمين داخل التطبيق.</p>
-
-<div class="two">
-<div class="mini">
-<h3>مسؤوليات Flutter 📱</h3>
-<ul>
-<li>تهيئة Firebase Messaging والحصول على FCM Token.</li>
-<li>إنشاء أو استرجاع installation_id وإرسال بيانات التسجيل للـBackend.</li>
-<li>التعامل مع onTokenRefresh.</li>
-<li>استقبال الإشعارات في Foreground و Background و Terminated.</li>
-<li>قراءة action و url وتنفيذ Pending Navigation إذا لم يكن WebView جاهزًا.</li>
-</ul>
-</div>
-<div class="mini">
-<h3>مسؤوليات Backend 💻</h3>
-<ul>
-<li>حفظ FCM Token وربط Token بالـinstallation والمستخدم عند الحاجة.</li>
-<li>تحديث Token عند تغيّره.</li>
-<li>إرسال Notification Payload المتفق عليه.</li>
-<li>تمرير URL المطلوب فتحه.</li>
-</ul>
-</div>
+<div><strong>دومين المتجر المعتمد</strong> &rarr; يُفتح داخل الـ WebView مباشرة</div>
+<div><strong>روابط الـ HTTPS الخارجية</strong> &rarr; تُفتح في المتصفح الخارجي</div>
+<div><strong>روابط الهاتف والإيميل (tel / mailto)</strong> &rarr; تُوجه لتطبيقات النظام</div>
+<div><strong>البروتوكولات غير المعروفة</strong> &rarr; يتم حظرها أمنياً</div>
 </div>
 </section>
 
-<!-- Section 16 -->
+<!-- Section 15 & 16 -->
 <section>
-<h2>16. تسجيل التطبيق / Installation</h2>
-<p>لا يعتمد النظام على Hardware Device ID، بل يستخدم التطبيق معرفًا محليًا ثابتًا لكل Installation: <code>installation_id</code>.</p>
+<h2>15. الإشعارات وتسجيل التطبيق (Firebase FCM)</h2>
+<p>يعتمد التطبيق على معرّف محلي فريد لكل تثبيت (<code>installation_id</code>) لربط الـ FCM Token دون الاعتماد على المعرفات العتادية للهاتف:</p>
 
-<h3>مثال Registration Payload:</h3>
+<h3>هيكل بيانات تسجيل الجهاز:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"installation_id"</span>: <span class="s">"c9f8b827-6d3b-4efa-91b3-2ee05ee6c223"</span>,<br/>
@@ -575,37 +430,18 @@
 &nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
 }
 </div>
-
-<p>وإذا كان المستخدم مسجل الدخول:</p>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"installation_id"</span>: <span class="s">"c9f8b827-6d3b-4efa-91b3-2ee05ee6c223"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
-&nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
-}
-</div>
-
-<h3>Lifecycle:</h3>
-<div class="flow">
-<div>App Installation &rarr; Generate installation_id &rarr; Get FCM Token &rarr; Backend Upsert</div>
-<div>onTokenRefresh &rarr; Update same installation</div>
-<div>Login &rarr; Associate with user | Logout &rarr; Detach user association</div>
-</div>
-<p style="font-size:12px;color:var(--muted)">ولا يتم حذف Firebase installation بشكل عشوائي.</p>
+<p style="font-size:12px;color:var(--muted)">إذا كان المستخدم قد قام بتسجيل الدخول مسبقاً، يمكن للباك إند ربط الـ <code>installation_id</code> بحساب المستخدم.</p>
 </section>
 
-<!-- Section 17 -->
+<!-- Section 17 & 18 -->
 <section>
-<h2>17. شكل FCM Notification Payload</h2>
-<p>يستخدم Action موحد: <code>open_url</code> ويكون data Flat قدر الإمكان.</p>
-
-<h3>مثال:</h3>
+<h2>16. هيكل بيانات الإشعار ومسارات التنقل</h2>
+<h3>شكل الـ Payload القياسي:</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"notification"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"title"</span>: <span class="s">"طلب جديد"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"body"</span>: <span class="s">"لديك تحديث جديد على طلبك"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"title"</span>: <span class="s">"تحديث على طلبك"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"body"</span>: <span class="s">"تم شحن الطلب بنجاح"</span><br/>
 &nbsp;&nbsp;},<br/>
 &nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"notification_id"</span>: <span class="s">"notif_123"</span>,<br/>
@@ -614,336 +450,126 @@
 &nbsp;&nbsp;}<br/>
 }
 </div>
-
-<h3>التنفيذ:</h3>
-<div class="flow">
-<div>Backend &rarr; FCM &rarr; Flutter &rarr; action = open_url &rarr; url = /orders/123 &rarr; Resolve safe internal URL &rarr; WebView</div>
-</div>
-<p style="font-size:12px;color:var(--muted)"><code>notification_id</code> هو معرف للإشعار لربطه بسجله في الـBackend، ولا يعتبر Tracking بمفرده. إذا كان مطلوبًا تسجيل Open/Click Event، يتم ذلك عبر endpoint أو آلية Tracking مستقلة.</p>
-</section>
-
-<!-- Section 18 -->
-<section>
-<h2>18. Internal WebView Routes</h2>
-<p>أمثلة المسارات الداخلية:</p>
-<div class="two">
-<div class="mini">
-<ul>
-<li><code>/product/123</code></li>
-<li><code>/category/45</code></li>
-</ul>
-</div>
-<div class="mini">
-<ul>
-<li><code>/order/456</code></li>
-<li><code>/offers/789</code></li>
-</ul>
-</div>
-</div>
-<p>Flutter لا يحتاج معرفة تفاصيل صفحات المتجر، هو يتعامل مع route موثوق ويربطه بـStore Base URL:</p>
-<div class="code-block">
-storeUrl = https://shop.example.com<br/>
-route&nbsp;&nbsp;&nbsp;&nbsp;= /order/456<br/>
-resolved = https://shop.example.com/order/456
-</div>
-<p style="font-size:12px;color:var(--muted)">ويجب رفض أو تحويل أي URL يخالف Navigation Policy.</p>
+<p>يتعامل التطبيق مع المسار الداخلي الممرر ويدمجه مع دومين المتجر الأساسي لفتح الصفحة المطلوبة مباشرة.</p>
 </section>
 
 <!-- Section 19 -->
 <section>
-<h2>19. Android App Links — ضمن Android MVP</h2>
-<p>فتح صفحات المتجر من روابط HTTPS خارج التطبيق يدخل ضمن Android MVP:</p>
-
-<div class="flow">
-<div>WhatsApp / SMS / Browser</div>
-<div>https://shop.example.com/product/123</div>
-<div>Android App Link</div>
-<div>Flutter App</div>
-<div>WebView</div>
-<div>/product/123</div>
-</div>
-
-<div class="mini" style="margin-top:14px">
-<h3>يتطلب التنفيذ تنسيقًا بين:</h3>
-<ul>
-<li>Android app configuration و Package ID.</li>
-<li>Signing identity / certificate association.</li>
-<li>Store domain و Web association file (<code>assetlinks.json</code>).</li>
-<li>App Factory configuration لاحقًا.</li>
-</ul>
-<p style="font-size:12px;color:var(--muted);margin-top:6px">يتم وضع إعدادات App Links ضمن Configuration، وليس Hard-coded يدويًا لكل متجر. بينما iOS Universal Links يتم تطبيقها عند دخول iOS Production Scope.</p>
-</div>
+<h2>17. روابط Android App Links</h2>
+<p>تفعيل فتح روابط المتجر الخارجية (المشاركة عبر واتساب أو الرسائل) لفتح تطبيق الموبايل مباشرة عبر إعداد ملف <code>assetlinks.json</code> على استضافة المتجر، وضبط الـ Package ID و Signing Key في إعدادات التطبيق.</p>
 </section>
 
 <!-- Section 20 -->
 <section>
-<h2>20. Authentication والجلسة</h2>
+<h2>18. المصادقة واستقرار الجلسات</h2>
 <div class="intro">
-لا يتم إنشاء Authentication جديد للتطبيق، ولا يتم بناء Native Login مستقل. WebView يستخدم نظام تسجيل الدخول الحالي.
-</div>
-
-<div class="mini" style="margin-top:12px">
-<h3>يجب اختبار:</h3>
-<div class="two">
-<div>
-<ul>
-<li>Cookies و Local Storage.</li>
-<li>Session persistence.</li>
-<li>Login و Logout.</li>
-</ul>
-</div>
-<div>
-<ul>
-<li>App restart بعد Login.</li>
-<li>Notification &rarr; authenticated route.</li>
-<li>Checkout redirects والعودة إلى المتجر.</li>
-</ul>
-</div>
-</div>
-</div>
-<p style="font-size:12px;color:var(--muted);margin-top:8px">إذا ظهرت مشكلة في Cookies أو Session، يتم إصلاحها بما يتوافق مع النظام الحالي دون اختراع Auth architecture جديدة.</p>
-</section>
-
-<!-- Section 21 -->
-<section>
-<h2>21. Native Bridge Security Contract</h2>
-<p>لا يكفي وجود Bridge فقط؛ يجب التحقق من كل Request:</p>
-
-<div class="flow">
-<div>Incoming Request</div>
-<div>Trusted Origin?</div>
-<div>Supported Protocol Version?</div>
-<div>Whitelisted Action?</div>
-<div>Valid Payload Schema?</div>
-<div>Allowed by runtime policy?</div>
-<div>Required Permission granted?</div>
-<div>Execute hardcoded handler</div>
-</div>
-
-<div class="two" style="margin-top:14px">
-<div class="block" style="border-color:var(--burgundy)!important">
-<h3>ممنوع قطعيًا ⛔</h3>
-<ul style="font-size:12px">
-<li>Dynamic native method execution.</li>
-<li>تنفيذ Action باسم غير معروف.</li>
-<li>استدعاء Native feature من Domain غير موثوق.</li>
-<li>تنفيذ Payload غير متحقق منه.</li>
-<li>تمرير Secrets إلى JavaScript.</li>
-<li>فتح arbitrary URL بدون Validation.</li>
-</ul>
-</div>
-
-<div class="block">
-<h3>Action Registry المعتمد 🛡️</h3>
-<div class="code-block" style="margin:0;font-size:12px">
-bridge_info &nbsp;&rarr; BridgeInfoHandler<br/>
-share &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&rarr; ShareHandler<br/>
-open_camera &nbsp;&rarr; CameraHandler<br/>
-pick_file &nbsp;&nbsp;&nbsp;&rarr; FileHandler<br/>
-<span class="k">أي Action غير مسجل:</span> <span class="s">INVALID_ACTION</span>
-</div>
-</div>
+لا يتم بناء نظام تسجيل دخول منفصل للتطبيق. يعتمد التطبيق على جلسة المتجر القائمة عبر الـ Cookies و Local Storage، ويتم التأكد من استمرار الجلسة بعد إعادة تشغيل التطبيق والتنقل وعمليات الدفع.
 </div>
 </section>
 
-<!-- Section 22 -->
+<!-- Section 21 & 22 -->
 <section>
-<h2>22. قاموس الأخطاء (Error Contract)</h2>
+<h2>19. المعايير الأمنية وقاموس الأخطاء (Security &amp; Errors)</h2>
+<p>يتحقق الـ Bridge من مطابقة الدومين (Origin Validation) وصحة الحقول قبل تنفيذ أي أمر برمجي.</p>
+
 <table class="cost-table">
 <thead>
-<tr><th>Error Code</th><th>المعنى والسبب التشغيلي</th></tr>
+<tr><th>رمز الخطأ (Error Code)</th><th>الوصف التقني</th></tr>
 </thead>
 <tbody>
-<tr><td><code>PERMISSION_DENIED</code></td><td>المستخدم رفض الإذن</td></tr>
-<tr><td><code>PERMISSION_PERMANENTLY_DENIED</code></td><td>الإذن مرفوض نهائيًا ويحتاج فتح الإعدادات (Settings)</td></tr>
-<tr><td><code>LOCATION_DISABLED</code></td><td>خدمة الموقع مغلقة (عند استخدام Location)</td></tr>
-<tr><td><code>CAMERA_UNAVAILABLE</code></td><td>الكاميرا غير متاحة</td></tr>
-<tr><td><code>CAMERA_CANCELLED</code></td><td>المستخدم ألغى التصوير</td></tr>
-<tr><td><code>FILE_PICK_CANCELLED</code></td><td>المستخدم ألغى اختيار الملفات</td></tr>
-<tr><td><code>SHARE_CANCELLED</code></td><td>المستخدم ألغى المشاركة</td></tr>
-<tr><td><code>INVALID_ACTION</code></td><td>Action غير معروفة أو غير مدعومة</td></tr>
-<tr><td><code>INVALID_PAYLOAD</code></td><td>Payload غير صحيحة أو ناقصة</td></tr>
-<tr><td><code>UNAUTHORIZED_ORIGIN</code></td><td>مصدر غير مصرح له باستدعاء Bridge</td></tr>
-<tr><td><code>UNSUPPORTED_PROTOCOL_VERSION</code></td><td>إصدار Protocol غير مدعوم</td></tr>
-<tr><td><code>UNSUPPORTED_CAPABILITY</code></td><td>الميزة غير متوفرة في إصدار التطبيق</td></tr>
-<tr><td><code>NAVIGATION_BLOCKED</code></td><td>URL أو Scheme مرفوض حسب Navigation Policy</td></tr>
-<tr><td><code>NETWORK_UNAVAILABLE</code></td><td>لا يوجد اتصال مناسب بالإنترنت</td></tr>
-<tr><td><code>WEBVIEW_NOT_READY</code></td><td>WebView غير جاهز بعد لاستقبال الأوامر</td></tr>
+<tr><td><code>PERMISSION_DENIED</code></td><td>رفض المستخدم إذن الوصول للخاصية</td></tr>
+<tr><td><code>PERMISSION_PERMANENTLY_DENIED</code></td><td>تم رفض الإذن نهائياً من إعدادات الهاتف</td></tr>
+<tr><td><code>CAMERA_CANCELLED</code> / <code>CAMERA_UNAVAILABLE</code></td><td>إلغاء التصوير أو عدم توفر الكاميرا</td></tr>
+<tr><td><code>FILE_PICK_CANCELLED</code></td><td>إلغاء نافذة اختيار الملفات</td></tr>
+<tr><td><code>SHARE_CANCELLED</code></td><td>إلغاء نافذة المشاركة</td></tr>
+<tr><td><code>INVALID_ACTION</code> / <code>INVALID_PAYLOAD</code></td><td>أمر غير مسجل أو بيانات غير مطابقة للبروتوكول</td></tr>
+<tr><td><code>UNAUTHORIZED_ORIGIN</code></td><td>محاولة استدعاء الـ Bridge من دومين غير موثوق</td></tr>
+<tr><td><code>UNSUPPORTED_PROTOCOL_VERSION</code></td><td>إصدار البروتوكول غير مدعوم في التطبيق</td></tr>
+<tr><td><code>NAVIGATION_BLOCKED</code></td><td>رابط محظور وفق سياسة التوجيه</td></tr>
+<tr><td><code>WEBVIEW_NOT_READY</code></td><td>الـ WebView لم يكتمل تحميله بعد</td></tr>
 </tbody>
 </table>
 </section>
 
 <!-- Section 23 -->
 <section>
-<h2>23. App Configuration Layer</h2>
-<p>لا يتم Hard-code بيانات المتجر داخل Flutter source يدويًا، بل يجب وجود Configuration Layer من أول المشروع تُستخدم لاحقاً بواسطة App Factory:</p>
-
-<h3>مثال Conceptual:</h3>
+<h2>20. ملف إعدادات التطبيق (App Configuration Layer)</h2>
+<p>يتم تمرير بيانات كل متجر عبر ملف إعدادات مركزي لتسهيل تكرار وإنشاء نسخ المتاجر اللاحقة (White-Label):</p>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"store_id"</span>: <span class="s">"store_001"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"store_url"</span>: <span class="s">"https://shop.example.com"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"app_name"</span>: <span class="s">"Example Store"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"app_name"</span>: <span class="s">"اسم المتجر"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"package_id"</span>: <span class="s">"com.company.store"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"allowed_domains"</span>: [<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"shop.example.com"</span><br/>
-&nbsp;&nbsp;]<br/>
+&nbsp;&nbsp;<span class="k">"allowed_domains"</span>: [<span class="s">"shop.example.com"</span>]<br/>
 }
-</div>
-<p style="font-size:12px;color:var(--muted)">الهدف هو عدم بناء implementation مؤقت ثم إعادة هندسته وقت إنشاء الـFactory.</p>
-</section>
-
-<!-- Section 24 -->
-<section>
-<h2>24. الوظائف غير المطلوبة حاليًا</h2>
-<div class="intro">
-<strong>لا تدخل ضمن الـMVP إلا إذا ظهر Requirement واضح:</strong>
-<div class="two" style="margin-top:8px">
-<div>
-<ul>
-<li><code>get_location</code> و <code>share_location</code></li>
-<li><code>get_device_info</code> و <code>scan_barcode</code></li>
-<li>Native Product Catalog &bull; Native Cart</li>
-<li>Native Checkout &bull; Native Account screens</li>
-</ul>
-</div>
-<div>
-<ul>
-<li>Native Theme engine &bull; Native CMS</li>
-<li>Native Upload business logic</li>
-<li>Native Authentication جديد</li>
-<li>إعادة بناء الـAPIs أو نظام الدفع</li>
-<li>iOS Universal Links قبل دخول iOS Production Scope</li>
-</ul>
-</div>
-</div>
 </div>
 </section>
 
 <!-- Section 25 -->
 <section>
-<h2>25. Backend Scope النهائي</h2>
+<h2>21. نطاق مهام الباك إند النهائي</h2>
 <div class="note">
-نظرًا لأن الـBackend والمتجر موجودان ويعملان بالفعل، يتركز Backend work في:
+نظراً لجاهزية المتجر والـ Backend، يقتصر نطاق عمل الباك إند على:
 <ol style="margin:8px 20px 0">
-<li>تسجيل FCM Token.</li>
-<li>دعم <code>installation_id</code> وعمل Upsert installation/token.</li>
-<li>ربط installation بالمستخدم عند الحاجة.</li>
-<li>تحديث Token عند refresh.</li>
-<li>إرسال FCM Notifications وتمرير <code>notification_id</code>, <code>action</code>, <code>url</code>.</li>
-<li>دعم Android App Link association على Web side عند الحاجة.</li>
-<li>أي تعديل توافق بسيط يظهر أثناء WebView integration.</li>
+<li>دعم تسجيل وتحديث الـ FCM Token وربطه بالـ installation_id.</li>
+<li>إرسال إشعارات FCM وتمرير المسار الداخلي <code>url</code>.</li>
+<li>توفير ملف الـ App Link (assetlinks.json) على الدومين.</li>
+<li>أي تعديلات بسيطة تظهر للتوافق أثناء اختبار الـ WebView.</li>
 </ol>
-<p style="margin-top:12px"><strong>أي Backend development جديد خارج ذلك يعتبر Scope إضافيًا.</strong></p>
+<p style="margin-top:10px"><strong>أي أعمال تطويرية إضافية خارج هذا النطاق تُعد توسعة مستقلة يتم تقديرها منفصلة.</strong></p>
 </div>
 </section>
 
-<!-- Section 26 -->
+<!-- Section 26 & 27 -->
 <section>
-<h2>26. Definition of Done — Flutter Mobile Shell</h2>
-<div class="mini">
-<h3>يعتبر الـMobile Shell مكتملًا عندما:</h3>
+<h2>22. معايير التسليم والاعتماد (Definition of Done)</h2>
 <div class="two">
-<div>
-<ul>
-<li>التطبيق يفتح بنجاح ويتم تحميل Configuration.</li>
-<li>WebView يحمل المتجر وJavaScript وCookies تعمل.</li>
-<li>Local Storage يعمل والجلسة تستمر بصورة صحيحة.</li>
-<li>Loading state و Offline state و Retry تعمل.</li>
-<li>Internal navigation والزر Back يعملان بسلاسة.</li>
-<li>External links يتم توجيهها حسب Policy.</li>
-<li>File chooser و Upload flow الحالي يعملان.</li>
-</ul>
-</div>
-<div>
-<ul>
-<li>Native Bridge و <code>bridge_info</code> يعملان.</li>
-<li>Unsupported capabilities لا تكسر الـWeb.</li>
-<li>Share و Camera integration يعملان.</li>
-<li>FCM token registration و Token refresh يعملان.</li>
-<li>Foreground / Background / Terminated notifications تعمل.</li>
-<li>Notification &rarr; Web route و Pending navigation تعملان.</li>
-<li>Android App Links و Origin validation تعملان.</li>
-<li>Android production build ناجح.</li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Section 27 -->
-<section>
-<h2>27. Definition of Done — Web / Backend Integration</h2>
 <div class="mini">
-<h3>يعتبر تكامل Web / Backend مكتملًا عندما:</h3>
+<h3>معايير تسليم تطبيق Flutter</h3>
 <ul>
-<li>الموقع يعمل في Browser بدون NativeBridge ويعمل داخل WebView.</li>
-<li>Web يستطيع فحص <code>bridge_info</code> ولا يعتمد على feature غير مدعومة مع وجود Web fallback.</li>
-<li>Existing Upload flow يعمل و Authentication الحالي يعمل.</li>
-<li>FCM registration endpoint يعمل و installation/token update يعمل.</li>
-<li>Notification payload مطابق للـContract والمسارات الداخلية تعمل.</li>
-<li>App Link association متوافقة مع Android application.</li>
-<li>لا يوجد Backend جديد مكرر لمنطق موجود.</li>
+<li>تحميل المتجر واستقرار الجلسات والكوكيز.</li>
+<li>عمل شاشات التحميل والانقطاع وإعادة المحاولة.</li>
+<li>استجابة الـ Native Bridge ودالة <code>bridge_info</code>.</li>
+<li>عمل الكاميرا واختيار الملفات والمشاركة.</li>
+<li>استقبال إشعارات FCM وفتح المسار الداخلي المطلوب.</li>
+<li>دعم الـ Back Navigation و روابط Android App Links.</li>
+<li>اجتياز بناء نسخة الإنتاج بنجاح (Production Build).</li>
 </ul>
+</div>
+<div class="mini">
+<h3>معايير تسليم تكامل الـ Web والـ Backend</h3>
+<ul>
+<li>استقرار المتجر داخل الـ WebView واستمرارية عمله بالمتصفح.</li>
+<li>جاهزية دوال استدعاء الـ Bridge والـ Fallback.</li>
+<li>استقرار دورة تسجيل وتحديث FCM Token.</li>
+<li>تطابق بيانات الإشعارات المرسلة مع البروتوكول.</li>
+<li>توفير ملف <code>assetlinks.json</code> على الدومين.</li>
+</ul>
+</div>
 </div>
 </section>
 
-<!-- Section 28 -->
+<!-- Section 28 & 29 & 30 -->
 <section>
-<h2>28. ترتيب التنفيذ المعتمد</h2>
+<h2>23. خطة التنفيذ والاعتماد</h2>
+<p>تسلسل خطوات التنفيذ المعتمد:</p>
 <div class="flow" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr))">
-<div>1. Flutter Base Project</div>
-<div>2. App Configuration Layer</div>
-<div>3. WebView Shell</div>
-<div>4. Cookies / Session / Navigation</div>
-<div>5. Loading / Error / Offline</div>
-<div>6. Security + Allowed Domains</div>
-<div>7. Bridge Protocol + bridge_info</div>
-<div>8. FCM + installation lifecycle</div>
-<div>9. Notification &rarr; WebView Route</div>
-<div>10. Android App Links</div>
-<div>11. Share</div>
-<div>12. File Picker / Camera integration</div>
-<div>13. Automated Tests</div>
-<div>14. Freeze Reusable Mobile Template</div>
-<div>15. App Factory</div>
-</div>
-<p style="margin-top:10px;font-size:12px;color:var(--muted)">ولا يبدأ العمل بالـNative Actions المنفردة قبل تثبيت WebView foundation والـConfiguration والـBridge contract.</p>
-</section>
-
-<!-- Section 29 -->
-<section>
-<h2>29. المبدأ الأساسي للمشروع</h2>
-<div class="summary">
-<ul>
-<li><strong>المتجر يظل Web.</strong></li>
-<li><strong>Web هو Source of Truth للمحتوى والـUI والـBusiness Logic.</strong></li>
-<li><strong>Flutter هو Native Shell وليس متجرًا ثانيًا.</strong></li>
-<li><strong>الـBackend يظل النظام الحالي مع تعديلات التكامل الضرورية فقط.</strong></li>
-<li><strong>لا يتم نقل Upload logic إلى Flutter.</strong></li>
-<li><strong>لا يتم بناء Authentication جديد للتطبيق.</strong></li>
-<li><strong>الـBridge يكون Versioned وCapability-aware.</strong></li>
-<li><strong>تحديثات Web يجب أن تكون Backward Compatible مع إصدارات التطبيق القديمة.</strong></li>
-<li><strong>بيانات المتجر Build-time يتم تمريرها من Configuration Layer.</strong></li>
-<li><strong>نفس Flutter Shell يتم استخدامه كأساس قابل لإعادة الاستخدام للـWhite-Label Factory.</strong></li>
-</ul>
-</div>
-</section>
-
-<!-- Section 30 -->
-<section>
-<h2>30. اعتماد الـContract والقرار التنفيذي</h2>
-<div class="intro">
-قبل أول مرحلة تكامل فعلية يتم تثبيت: Protocol Version &bull; أسماء الـActions الأساسية &bull; Request/Response Schemas &bull; Error Codes &bull; Bridge callback mechanism &bull; bridge_info &bull; Allowed origins/domains &bull; Store config schema &bull; FCM registration endpoint &bull; FCM Payload &bull; installation lifecycle &bull; Internal route handling &bull; Android App Link domains &bull; طريقة File Chooser / Camera integration في WebView package المعتمد.
+<div>1. تجهيز مشروع Flutter الأساسي</div>
+<div>2. بناء طبقة الإعدادات (Configuration)</div>
+<div>3. تشغيل الـ WebView وضبط الجلسات</div>
+<div>4. معالجة شاشات التحميل والانقطاع</div>
+<div>5. حماية وتفعيل بروتوكول الـ Bridge</div>
+<div>6. ربط إشعارات FCM والمسارات</div>
+<div>7. تفعيل Android App Links</div>
+<div>8. ربط الكاميرا والمشاركة والملفات</div>
+<div>9. اختبارات التكامل الشاملة</div>
+<div>10. اعتماد القالب وبدء أتمتة الـ Factory</div>
 </div>
 
-<h3 style="margin-top:16px">القرار التنفيذي المعماري:</h3>
-<div class="flow" style="margin-top:8px">
-<div><strong>Master White-Label Architecture</strong></div>
-<div>&rdsh; <strong>Flutter Mobile Shell</strong> (هذه الوثيقة / Integration Contract)</div>
-<div>&rdsh; <strong>App Factory / CI-CD</strong></div>
+<div class="summary" style="margin-top:16px">
+<strong>القرار المعماري المعتمد:</strong> يمثل هذا العقد المرجع التقني المعتمد لفريقي التطوير (Flutter و Web/Backend). يتم العمل بالتوازي وفق المواصفات المحددة دون اعتماد على التفاصيل الداخلية لكل طرف، لضمان السرعة والجودة وإمكانية إعادة استخدام القالب ضمن منصة الـ White-Label.
 </div>
-<p style="margin-top:12px">ويتم بدء التنفيذ من Flutter Foundation وConfiguration Layer، ثم WebView Runtime، ثم Bridge وFCM، ثم الوظائف Native، ثم تجميد الـReusable Template قبل الانتقال إلى App Factory.</p>
 </section>
 
 </div>
