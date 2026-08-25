@@ -104,6 +104,10 @@
 <h2>2. نظام وبروتوكول التواصل بين الـWeb والتطبيق (Native Bridge)</h2>
 <p>سيتم الاعتماد على نظام رسائل موحد بروتوكولياً برابط JSON لاتصال الطرفين (Web ↔ Flutter):</p>
 
+<div class="note" style="margin-bottom:14px">
+<strong>تجريد واجهة الـ Native Bridge:</strong> يتم توفير واجهة JavaScript باسم <code>NativeBridge</code> من جانب تطبيق Flutter، وتكون طريقة التسجيل والتنفيذ الداخلية متوافقة مع تقنية WebView المستخدمة، بينما يلتزم الـWeb بالـContract المعلن فقط عبر <code>window.NativeBridge.postMessage</code>.
+</div>
+
 <h3>هيكل طلب الـWeb (Request JSON Schema)</h3>
 <div class="code-block">
 {<br/>
@@ -157,57 +161,16 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;}<br/>
 };
 </div>
-
-<h3 style="margin-top:18px">مثال تطبيقي: طلب فتح الكاميرا (Open Camera Scenario)</h3>
-<p><strong>1. طلب الـWeb من التطبيق:</strong></p>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image"</span><br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
-
-<p><strong>2. استجابة التطبيق عند النجاح والتقاط الصورة:</strong></p>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"file"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"photo.jpg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"https://example.com/uploads/photo.jpg"</span><br/>
-&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
-&nbsp;&nbsp;},<br/>
-&nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
-}
-</div>
-
-<p><strong>3. استجابة التطبيق في حالة الرفض أو إلغاء المستخدم:</strong></p>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">false</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: <span class="b">null</span>,<br/>
-&nbsp;&nbsp;<span class="k">"error"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"code"</span>: <span class="s">"CAMERA_CANCELLED"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"message"</span>: <span class="s">"User cancelled camera"</span><br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
 </section>
 
 <!-- Section 3: Actions Protocol Details -->
 <section>
-<h2>3. تفاصيل الـ Actions بروتوكولياً</h2>
+<h2>3. تفاصيل الـ Actions بروتوكولياً (نطاق الـ MVP الأساسي)</h2>
+<p>محتوى العمليات والميزات الأساسية المعتمدة في المرحلة الأولى (MVP Core Actions):</p>
+
+<div class="note" style="margin-bottom:14px">
+<strong>قرار معماري مهم — مسؤولية رفع الملفات:</strong> التطبيق (Flutter) مسؤول عن التقاط الصور أو اختيار الملفات الناتجة عن الوظائف Native ثم رفعها إلى الـBackend/Storage المتفق عليه وإعادة رابط الملف (URL) المباشر للـWeb. (وفي حال كان الـWeb هو المنوط به الرفع، تُعدل الاستجابة لإعادة بيانات الملف محلياً).
+</div>
 
 <div class="two">
 <div class="mini">
@@ -218,6 +181,21 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_001"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+<p style="font-size:11px"><strong>الاستجابة (عند رفع التطبيق للملف):</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_001"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"file"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"photo.jpg"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"https://store.com/uploads/photo.jpg"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
@@ -281,93 +259,29 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 </div>
 
 <div class="mini" style="margin-top:14px">
-<h3>5. اختيار ملفات متعددة (pick_file - Multiple Files)</h3>
+<h3>5. اختيار الملفات (pick_file)</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
 &nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<span class="s">"image"</span>, <span class="s">"pdf"</span>],<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"max_size_mb"</span>: <span class="n">10</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">true</span><br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-<p style="font-size:11px"><strong>النتيجة المرجعة لقائمة ملفات:</strong></p>
-<div class="code-block" style="margin-top:4px">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"files"</span>: [<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"doc1.pdf"</span>, <span class="k">"size_bytes"</span>: <span class="n">1048576</span>, <span class="k">"mime_type"</span>: <span class="s">"application/pdf"</span>, <span class="k">"url"</span>: <span class="s">"https://store.com/uploads/doc1.pdf"</span> },<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"img2.jpg"</span>, <span class="k">"size_bytes"</span>: <span class="n">2048000</span>, <span class="k">"mime_type"</span>: <span class="s">"image/jpeg"</span>, <span class="k">"url"</span>: <span class="s">"https://store.com/uploads/img2.jpg"</span> }<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;]<br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
 </div>
 
-<div class="two" style="margin-top:14px">
-<div class="mini">
-<h3>6. جلب معلومات الجهاز (get_device_info)</h3>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_device_info"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_006"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"payload"</span>: {}<br/>
-}
-</div>
-<p style="font-size:11px"><strong>النتيجة المرجعة:</strong></p>
-<div class="code-block" style="margin-top:4px">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_device_info"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_006"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"os_version"</span>: <span class="s">"14.0"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"app_version"</span>: <span class="s">"1.2.0"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"device_model"</span>: <span class="s">"Samsung Galaxy S23"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"screen_width"</span>: <span class="n">1080</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"screen_height"</span>: <span class="n">2340</span><br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
-</div>
-
-<div class="mini">
-<h3>7. مسح الباركود / QR (scan_barcode)</h3>
-<div class="code-block">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"scan_barcode"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_007"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"payload"</span>: { <span class="k">"format"</span>: <span class="s">"all"</span> }<br/>
-}
-</div>
-<p style="font-size:11px"><strong>النتيجة المرجعة:</strong></p>
-<div class="code-block" style="margin-top:4px">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"scan_barcode"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_007"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
-&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"code"</span>: <span class="s">"6291100012345"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"format"</span>: <span class="s">"EAN_13"</span><br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
-</div>
-</div>
+<h3 style="margin-top:20px;color:var(--ink-soft)">الـ Actions الإضافية الاختيارية (مراحل مستقبليّة حسب الحاجة):</h3>
+<p style="font-size:12px;color:var(--muted)">ميزات مثل <code>get_device_info</code> و <code>scan_barcode</code> تُعتبر اختيارية وخارج نطاق الـ MVP الأدنى، ولا تُنفذ إلا عند وجود احتياج تقني أخير لها.</p>
 </section>
 
 <!-- Section 4: Push Notifications & Device Registration -->
 <section>
-<h2>4. نظام الإشعارات وتسجيل أجهزة المستخدمين (FCM &amp; Deep Links)</h2>
+<h2>4. نظام الإشعارات وتحديد المسارات (FCM &amp; Deep Links)</h2>
 <p>تجهيز الـBackend لإرسال الإشعارات وتحديد الإجراء والرابط المطلوب فتحهم مباشرة داخل التطبيق عبر Firebase Cloud Messaging (FCM):</p>
 
-<h3>هيكل بيانات الإشعار (Notification Payload):</h3>
+<h3>هيكل بيانات الإشعار المعتمد (Notification Payload):</h3>
 <div class="code-block">
 {<br/>
 &nbsp;&nbsp;<span class="k">"notification"</span>: {<br/>
@@ -375,6 +289,7 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"body"</span>: <span class="s">"لديك تحديث جديد على طلبك"</span><br/>
 &nbsp;&nbsp;},<br/>
 &nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"notification_id"</span>: <span class="s">"notif_123"</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_url"</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"/orders/123"</span><br/>
@@ -383,16 +298,11 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 }
 </div>
 
-<h3>تدفق المسار عند ضغط المستخدم على الإشعار:</h3>
-<div class="flow">
-<div><strong>Backend:</strong> إرسال الإشعار والـPayload عبر Firebase FCM.</div>
-<div><strong>FCM:</strong> توصيل الإشعار لجهاز الموبايل.</div>
-<div><strong>Flutter Application:</strong> قراءة الـ Action والـ Payload.</div>
-<div><strong>فتح الصفحة:</strong> تمرير الرابط للـ WebView وعرض صفحة الطلب المحددة مباشرة.</div>
+<div class="note" style="margin:10px 0">
+<strong>توجيه الإشعارات القياسي:</strong> يُعتمد <code>"action": "open_url"</code> كإجراء قياسي وموحد لكافة الإشعارات مع تمرير مسار الصفحة المطلوب فتحها <code>"url"</code>، وإضافة <code>"notification_id"</code> لتمكين الباك إند من تتبع التفاعلات.
 </div>
 
-<h3 style="margin-top:16px">تسجيل أجهزة المستخدمين ومزامنة الجلسات (Token Registration &amp; Auth Sync):</h3>
-<p>إضافة آلية لاستقبال وحفظ FCM Token ومزامنة بيانات جلسة الدخول بين الـWeb والتطبيق:</p>
+<h3>تسجيل أجهزة المستخدمين ومزامنة الجلسات:</h3>
 
 <div class="two">
 <div class="mini">
@@ -408,21 +318,11 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 </div>
 <div class="mini">
 <p style="font-size:11px"><strong>2. مزامنة الجلسة (Auth Session Sync):</strong></p>
-<div class="code-block" style="margin-top:4px">
-{<br/>
-&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"sync_auth"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_009"</span>,<br/>
-&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"auth_token"</span>: <span class="s">"Bearer eyJhbGci..."</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"store_id"</span>: <span class="s">"store_88"</span><br/>
-&nbsp;&nbsp;}<br/>
-}
-</div>
+<p style="font-size:12px;color:var(--muted)">يتم تحديد آلية المزامنة وفق نظام تسجيل الدخول الحالي بالموقع والـBackend، ولا يتم تمرير بيانات الاعتماد بين Web وFlutter إلا عند الحاجة وبطريقة آمنة يتم الاتفاق عليها.</p>
 </div>
 </div>
 
-<h3 style="margin-top:16px">صيغ الروابط المباشرة (Deep Links Standard):</h3>
+<h3 style="margin-top:16px">صيغ الروابط التنقلية المباشرة (Deep Links Standard):</h3>
 <div class="two">
 <div class="mini">
 <ul>
@@ -436,6 +336,10 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 <li><code>/offers/{offer_id}</code> — العروض الخاصة (مثال: <code>/offers/789</code>)</li>
 </ul>
 </div>
+</div>
+
+<div class="note" style="margin-top:10px">
+<strong>توضيح نطاق الروابط:</strong> الروابط المذكورة في هذه الوثيقة هي روابط تنقل داخل الـWebView. أما فتح التطبيق مباشرة من روابط خارجية (مثل WhatsApp أو SMS) فيُعد نطاقاً إضافياً (App Links / Universal Links) يتم الاتفاق عليه بشكل مستقل إذا كان مطلوباً.
 </div>
 </section>
 
@@ -470,7 +374,7 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 <section>
 <h2>6. نقطة الاعتماد والتنسيق الأساسية (Native Bridge Contract)</h2>
 <div class="summary">
-هذه الوثيقة مسودة تقنية للتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة، لتصبيح قابلة لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
+هذه الوثيقة مسودة تقنية للتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة، لتصبح قابلة لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
 </div>
 </section>
 
