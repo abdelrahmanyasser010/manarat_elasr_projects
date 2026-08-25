@@ -69,32 +69,33 @@
 
 <!-- Section 1: Overview & Scope -->
 <section>
-<h2>1. نطاق العمل وتجهيز المتجر للـ WebView</h2>
+<h2>1. نطاق العمل وتحديد المسؤوليات (ما هو مطلوب وما لا يُعاد بناؤه)</h2>
 <div class="intro">
-المتجر والـBackend الأساسي موجودان ويعملان بالفعل. المطلوب هو إجراء التعديلات والتهيئة اللازمة لربط المتجر بتطبيق Flutter الذي سيعمل بنظام <strong>WebView</strong>، مع دعم واستدعاء الوظائف الخاصة بالجهاز مثل الكاميرا والموقع والمشاركة والملفات والإشعارات.
-</div>
-
-<div class="report-summary-grid">
-<div class="report-summary-box"><span>طبيعة الوثيقة</span><strong>مسودة بين التطبيق والباك إند</strong></div>
-<div class="report-summary-box"><span>حالة التفاصيل</span><strong>محل مراجعة وتعديل</strong></div>
-<div class="report-summary-box"><span>نمط التكامل</span><strong>Native Bridge Protocol</strong></div>
+المتجر والـBackend الأساسي موجودان ويعملان بالفعل بنجاح. نطاق العمل المطلوب يقتصر فقط على <strong>تعديلات التوافق والتكامل مع تطبيق الـ WebView ودعم ميزات الـ Native Bridge و FCM</strong>، ولا يتضمن أي إعادة بناء للأنظمة القائمة.
 </div>
 
 <div class="two" style="margin-top:14px">
-<div class="mini">
-<h3>تجهيز وتأكيد عمل المتجر داخل الـ WebView</h3>
+<div class="block">
+<h3>ما لا يُعاد بناؤه (جاهز ويعمل بالفعل) 🔒</h3>
 <ul>
-<li>التأكد من عمل المتجر بالكامل وبشكل سلس داخل WebView الموبايل.</li>
-<li>مراجعة جلسات المستخدمين والتسجيل، وحفظ Cookies وLocal Storage.</li>
-<li>تأمين وتجربة السلة والطلبات، والدفع الإلكتروني، والنماذج (Forms).</li>
-<li>تجهيز رفع الملفات والصور للتأكد من توافقها مع الـ WebView.</li>
-<li>تجهيز الصفحات والروابط التي يتم فتحها مباشرة من التطبيق.</li>
-<li>معالجة واستثناء أي مشاكل تظهر داخل WebView ولا تظهر في متصفحات الويب العادية.</li>
+<li>تسجيل الدخول وإدارة الجلسات الحالية.</li>
+<li>إدارة وعرض المنتجات والأقسام والأسعار.</li>
+<li>السلة والطلبات ونماذج الشراء.</li>
+<li>بوابات وطرق الدفع الإلكتروني.</li>
+<li>الـ APIs الحالية وخدمات الـ Backend القائمة.</li>
+<li>نظام وآليات رفع الملفات الحالية في الباك إند.</li>
 </ul>
 </div>
-<div class="mini">
-<h3>مبدأ التشغيل المستقل والمزدوج</h3>
-<p>الموقع يستمر في العمل بشكل طبيعي عند فتحه من المتصفح التقليدي (Browser)، بينما ينشط الـ Native Bridge تلقائياً عند فتح المتجر من داخل تطبيق Flutter.</p>
+
+<div class="block" style="border-color:var(--burgundy)!important">
+<h3>المطلوب فقط للتكامل والتوافق ⚡</h3>
+<ul>
+<li>التأكد من التوافق التام والتجاوب داخل الـ WebView.</li>
+<li>دمج واستدعاء واجهة الـ JavaScript Native Bridge.</li>
+<li>استقبال نتائج الكاميرا، الموقع، المشاركة، واختيار الملفات.</li>
+<li>ربط وتحديث FCM Token في الباك إند لإرسال الإشعارات.</li>
+<li>استقبال مسار الـ URL من الإشعارات وفتحه داخل المتجر.</li>
+</ul>
 </div>
 </div>
 </section>
@@ -169,7 +170,14 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 <p>محتوى العمليات والميزات الأساسية المعتمدة في المرحلة الأولى (MVP Core Actions):</p>
 
 <div class="note" style="margin-bottom:14px">
-<strong>قرار معماري مهم — مسؤولية رفع الملفات:</strong> التطبيق (Flutter) مسؤول عن التقاط الصور أو اختيار الملفات الناتجة عن الوظائف Native ثم رفعها إلى الـBackend/Storage المتفق عليه وإعادة رابط الملف (URL) المباشر للـWeb. (وفي حال كان الـWeb هو المنوط به الرفع، تُعدل الاستجابة لإعادة بيانات الملف محلياً).
+<strong>قرار معماري معتمد — مسؤولية رفع الملفات والكاميرا:</strong> التطبيق (Flutter) مسؤول فقط عن تنفيذ الوظائف Native مثل فتح الكاميرا واختيار الملفات وإرجاع النتيجة (بيانات الملف / الصورة) إلى الـWeb. ويستمر الـWeb في استخدام آليات الـUpload والـAPIs الحالية الخاصة بالـBackend دون نقل مسؤولية الرفع إلى التطبيق، إلا إذا ظهر احتياج تقني محدد يستدعي ذلك.
+</div>
+
+<div class="flow" style="margin-bottom:16px">
+<div><strong>1. طلب الـWeb:</strong> يطلب المتجر من الـ NativeBridge فتح الكاميرا أو اختيار الملفات.</div>
+<div><strong>2. تنفيذ Flutter:</strong> يلتقط التطبيق الصورة أو يختار الملفات من الهاتف.</div>
+<div><strong>3. إعادة البيانات:</strong> يعيد التطبيق بيانات الملفات للـ Web.</div>
+<div><strong>4. رفع الـWeb:</strong> يتولى الـWeb رفع الملفات عبر الـ Upload API الموجود بالفعل بالباك إند دون تعديل.</div>
 </div>
 
 <div class="two">
@@ -184,7 +192,7 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
-<p style="font-size:11px"><strong>الاستجابة (عند رفع التطبيق للملف):</strong></p>
+<p style="font-size:11px"><strong>الاستجابة (إرجاع بيانات الصورة للـ Web ليقوم بالرفع):</strong></p>
 <div class="code-block" style="margin-top:4px">
 {<br/>
 &nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
@@ -194,7 +202,8 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"file"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"photo.jpg"</span>,<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"https://store.com/uploads/photo.jpg"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"size_bytes"</span>: <span class="n">1048576</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"data"</span>: <span class="s">"base64_or_binary_data"</span><br/>
 &nbsp;&nbsp;&nbsp;&nbsp;}<br/>
 &nbsp;&nbsp;}<br/>
 }
@@ -267,6 +276,20 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 &nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<span class="s">"image"</span>, <span class="s">"pdf"</span>],<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">true</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+<p style="font-size:11px"><strong>الاستجابة (إرجاع بيانات الملفات للـ Web ليقوم برفعها):</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"files"</span>: [<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"doc1.pdf"</span>, <span class="k">"type"</span>: <span class="s">"application/pdf"</span>, <span class="k">"size_bytes"</span>: <span class="n">524288</span>, <span class="k">"data"</span>: <span class="s">"..."</span> },<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="k">"name"</span>: <span class="s">"img2.jpg"</span>, <span class="k">"type"</span>: <span class="s">"image/jpeg"</span>, <span class="k">"size_bytes"</span>: <span class="n">1048576</span>, <span class="k">"data"</span>: <span class="s">"..."</span> }<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;]<br/>
 &nbsp;&nbsp;}<br/>
 }
 </div>
@@ -374,7 +397,7 @@ window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
 <section>
 <h2>6. نقطة الاعتماد والتنسيق الأساسية (Native Bridge Contract)</h2>
 <div class="summary">
-هذه الوثيقة مسودة تقنية للتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة، لتصبح قابلة لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
+هذه الوثيقة مسودة تقنية للتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. يقتصر نطاق العمل على توافق الـ WebView والتكامل مع الـ Native Bridge والإشعارات دون إعادة بناء الأنظمة الحالية، مع اعتماد وثيقة الـ Contract لتكون قابلة للتكرار مع المتاجر المختلفة في منصة الـWhite-Label.
 </div>
 </section>
 
