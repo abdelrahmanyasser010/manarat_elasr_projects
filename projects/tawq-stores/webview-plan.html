@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
+<title>متاجر طوق و WebView — التقرير التنفيذي والفني</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+</head>
+<body class="page-tawq-stores page-report">
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand site-link" href="../../index.html">
+<span class="logo">م</span>
+<span><strong>مؤسسة منارات العصر</strong><small>خطط المشروعات والرؤى</small></span>
+</a>
+<div class="nav-actions"><a class="ghost site-link" href="../../index.html">المشروعات</a></div>
+</div>
+</header>
+
+<main class="report-wrap">
+<div class="report-toolbar">
+<a class="ghost site-link" href="index.html">→ العودة إلى مراحل متاجر طوق</a>
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير التقرير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / تصدير PDF</span>
+</button>
+</div>
+
+<article class="report-paper">
+<div class="report-cover">
+<div class="cover-mark">متاجر طوق و WebView</div>
+<h1>التقرير التنفيذي والفني – منصة تطبيقات المتاجر بنظام White-Label</h1>
+<p>خطة تنفيذ وتطوير قالب التطبيق الأساسي ونظام التجهيز والبناء التلقائي</p>
+</div>
+
+<div class="report-body">
+
+<!-- Section 1: Nabdha & Overview -->
+<section>
+<h2>1. نبذة عن المشروع والأهداف الإستراتيجية</h2>
+<div class="intro">
+يهدف المشروع إلى إنشاء <strong>نظام موحد لتطبيقات المتاجر الإلكترونية (White-Label Platform)</strong>، بحيث يتم تطوير تطبيق أساسي بـ Flutter يعتمد على عرض متجر الويب داخل التطبيق عبر الـ WebView، مع إمكانية الوصول المباشر لإمكانيات الهاتف الأصلية.
+</div>
+
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>إجمالي تكلفة المشروع</span><strong>450 دولار</strong></div>
+<div class="report-summary-box"><span>مدة التنفيذ الإجمالية</span><strong>90 يومًا</strong></div>
+<div class="report-summary-box"><span>مدة التطبيق الأساسي</span><strong>15 يومًا</strong></div>
+</div>
+
+<div class="note">
+<strong>الهدف التشغيلي:</strong> إنشاء قالب تطبيق قابل لإعادة الاستخدام مع تجهيز نسخة مستقلة ومخصصة لكل متجر تلقائيًا دون إعادة تطوير كود التطبيق من البداية.
+</div>
+</section>
+
+<!-- Section 2: Phase 1 -->
+<section>
+<h2>2. المرحلة الأولى – تطوير التطبيق الأساسي (15 يومًا / $250)</h2>
+<p>في هذه المرحلة يتم بناء التطبيق الأساسي بـ Flutter والذي يمثل القاعدة المركزية لجميع تطبيقات المتاجر.</p>
+
+<div class="two">
+<div class="mini">
+<h3>أولاً: واجهة وعرض المتجر</h3>
+<ul>
+<li>إنشاء التطبيق وتجهيز هيكل Flutter.</li>
+<li>عرض متجر الويب داخل التطبيق بسلاسة.</li>
+<li>شاشة بداية (Splash Screen) وشاشة تحميل أثناء فتح المتجر.</li>
+<li>شاشة مناسبة في حالة حدوث خطأ أو انقطاع الاتصال مع زر إعادة المحاولة.</li>
+<li>حفظ جلسة المستخدم وبيانات الدخول وتنقلات المتجر.</li>
+<li>التعامل مع زر الرجوع في أجهزة Android وفتح الروابط الخارجية بطريقة مناسبة.</li>
+</ul>
+</div>
+
+<div class="mini">
+<h3>ثانيًا: وظائف وإمكانيات الهاتف (Native Features)</h3>
+<ul>
+<li><strong>الإشعارات (Push Notifications):</strong> استقبال الإشعارات وفتح الصفحة المطلوبة عند الضغط.</li>
+<li><strong>الروابط المباشرة (Deep Links):</strong> فتح صفحات محددة داخل التطبيق مباشرة.</li>
+<li><strong>الموقع والمشاركة:</strong> الحصول على الموقع الجغرافي، ومشاركة رابط المنتج أو المتجر.</li>
+<li><strong>الكاميرا والملفات:</strong> رفع وتنزيل الملفات والصور، واستخدام كاميرا الهاتف.</li>
+<li><strong>إدارة الأذونات:</strong> إدارة أذونات الكاميرا، الموقع، الإشعارات، والملفات حسب الحاجة.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Section 3: Bridge -->
+<section>
+<h2>3. الربط بين المتجر والتطبيق (Communication Bridge)</h2>
+<p>تم تصميم طبقة ربط بين متجر الويب وتطبيق Flutter تمكن المتجر من طلب استخدام وظائف الهاتف الأصلية بسهولة.</p>
+
+<div class="flow">
+<div><strong>طلب المتجر:</strong> المتجر يرسل طلب استخدام خاصية (مثل الكاميرا أو الموقع أو مشاركة ملف).</div>
+<div><strong>استقبال التطبيق:</strong> تطبيق Flutter يستقبل الطلب وتُفحص الأذونات المطلوبة.</div>
+<div><strong>طلب الإذن:</strong> التطبيق يطلب إذن المستخدم على الهاتف عند الحاجة.</div>
+<div><strong>تنفيذ الخاصية:</strong> فتح الكاميرا أو جلب الموقع أو رفع الملف.</div>
+<div><strong>إرجاع النتيجة:</strong> إرجاع البيانات أو النتيجة مباشرة لمتجر الويب وتحديث الواجهة.</div>
+</div>
+
+<div class="note" style="margin-top:12px">
+تُطبق نفس الآلية مع: الموقع، المشاركة، الملفات، الكاميرا، الإشعارات، والروابط المباشرة. وبذلك يظل المتجر مسؤولاً عن واجهاته ومحتواه بينما يتولى التطبيق وظائف الهاتف.
+</div>
+</section>
+
+<!-- Section 4: Phase 2 -->
+<section>
+<h2>4. المرحلة الثانية – إعداد التطبيقات والبناء التلقائي ($200)</h2>
+<p>إنشاء أدوات وبرامج نصية (Scripts) وأدوات تشغيل آلي لإنتاج نسخة خاصة بكل متجر بدون أي تعديل يدوي في المشروع.</p>
+
+<div class="two">
+<div class="mini">
+<h3>بيانات المتجر المجهزة تلقائيًا</h3>
+<ul>
+<li>اسم التطبيق ورابط المتجر الخاص به.</li>
+<li>اسم الحزمة (Package Name / Bundle ID).</li>
+<li>أيقونة التطبيق والشاشات التعريفية.</li>
+<li>إعدادات الإشعارات ومفاتيح Firebase المطلوبة.</li>
+<li>رقم إصدار التطبيق وإعدادات التوقيع الآمنة (Signing Config).</li>
+</ul>
+</div>
+
+<div class="mini">
+<h3>دورة البناء التلقائي (GitHub Actions)</h3>
+<div class="flow" style="gap:6px">
+<div>إدخال بيانات المتجر</div>
+<div>تطبيق السكربتات وتغيير الإعدادات تلقائيًا</div>
+<div>التحقق من صحة الملفات والأيقونات</div>
+<div>تشغيل البناء الآلي وتوليد ملف التطبيق (APK/AAB)</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 5: Updates -->
+<section>
+<h2>5. تحديث محتوى المتجر ومقارنة نوعي التحديثات</h2>
+<p>بفضل الاعتماد على متجر الويب داخل الـ WebView، تختلف آلية التحديثات حسب نوع التغيير المطلوبة:</p>
+
+<div class="two">
+<div class="block">
+<h3>تحديثات فورية من الويب ⚡ (لا تحتاج بناء إصدار)</h3>
+<ul>
+<li>تعديل أو إضافة المنتجات والأسعار والتصنيفات.</li>
+<li>تحديث الصور والعروض والبنرات والتصميمات.</li>
+<li>تغيير قوالب الشاشات وعناصر المتجر والأقسام.</li>
+</ul>
+<p style="font-size:12px;margin-top:6px;color:var(--muted)">تظهر هذه التحديثات فورًا داخل التطبيق بمجرد تعديل متجر الويب.</p>
+</div>
+
+<div class="block" style="border-color:var(--burgundy)!important">
+<h3>تحديثات تتطلب إصدارًا جديدًا 📦</h3>
+<ul>
+<li>إضافة وظيفة جديدة تخص إمكانيات الهاتف (Native Feature).</li>
+<li>تعديل إعدادات الحزمة، الأيقونة، أو التوقيع.</li>
+<li>تحديث نسق كود Flutter الأساسي.</li>
+</ul>
+<p style="font-size:12px;margin-top:6px;color:var(--muted)">تطلب بناء إصدار جديد ورفعه للمتجر.</p>
+</div>
+</div>
+</section>
+
+<!-- Section 6: Deliverables -->
+<section>
+<h2>6. المخرجات النهائية للمشروع</h2>
+<div class="feature-grid">
+<div class="feature-box">
+<h3>مخرجات المرحلة الأولى (15 يومًا)</h3>
+<p>تطبيق Flutter White-Label قابل لإعادة الاستخدام، يحتوي على الـ WebView والوظائف الأساسية للهاتف والربط المحكم بين المتجر والتطبيق.</p>
+</div>
+<div class="feature-box">
+<h3>مخرجات المرحلة الثانية</h3>
+<p>نظام برامج نصية وأدوات بناء تلقائي (GitHub Actions) لتوليد تطبيق جاهز لأي متجر جديد من نفس القالب مع التوقيع والبناء الآلي.</p>
+</div>
+</div>
+</section>
+
+<!-- Section 7: Tasks & Budget Tables -->
+<section>
+<h2>7. جدول المهام وتوزيع التكلفة التفصيلي</h2>
+
+<h3>جدول المرحلة الأولى: تطوير التطبيق الأساسي (15 يومًا / $250)</h3>
+<table class="cost-table">
+<thead>
+<tr>
+<th>#</th>
+<th>المهمة</th>
+<th>التفاصيل الفنية</th>
+<th>التكلفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>إعداد تطبيق Flutter</td>
+<td>إنشاء التطبيق وتجهيز القالب الأساسي القابل لإعادة الاستخدام</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>2</td>
+<td>WebView وعرض المتجر</td>
+<td>ربط التطبيق بالمتجر، التحميل، الجلسات، التنقل، زر الرجوع والروابط الخارجية</td>
+<td>$45</td>
+</tr>
+<tr>
+<td>3</td>
+<td>الإشعارات</td>
+<td>استقبال الإشعارات وربط الضغط على الإشعار بالصفحة المطلوبة داخل المتجر</td>
+<td>$35</td>
+</tr>
+<tr>
+<td>4</td>
+<td>الروابط المباشرة</td>
+<td>فتح صفحات محددة من المتجر مباشرة من التطبيق</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>5</td>
+<td>الموقع ومشاركة الموقع</td>
+<td>الحصول على الموقع، إدارة إذن الموقع، ومشاركة الموقع</td>
+<td>$30</td>
+</tr>
+<tr>
+<td>6</td>
+<td>المشاركة والكاميرا والملفات</td>
+<td>مشاركة المحتوى، استخدام الكاميرا، رفع وتنزيل الملفات</td>
+<td>$30</td>
+</tr>
+<tr>
+<td>7</td>
+<td>إدارة أذونات الهاتف</td>
+<td>إدارة أذونات الموقع والكاميرا والإشعارات والملفات</td>
+<td>$15</td>
+</tr>
+<tr>
+<td>8</td>
+<td>الربط بين المتجر والتطبيق</td>
+<td>إنشاء آلية اتصال بين متجر الويب ووظائف الهاتف</td>
+<td>$35</td>
+</tr>
+<tr>
+<td>9</td>
+<td>الاختبار وتجهيز القالب</td>
+<td>اختبار الوظائف وإصلاح المشاكل وتجهيز النسخة الأساسية</td>
+<td>$20</td>
+</tr>
+<tr class="total">
+<td colspan="3"><strong>إجمالي المرحلة الأولى (15 يومًا)</strong></td>
+<td><strong>$250</strong></td>
+</tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:24px">جدول المرحلة الثانية: البرامج النصية والبناء التلقائي ($200)</h3>
+<table class="cost-table">
+<thead>
+<tr>
+<th>#</th>
+<th>المهمة</th>
+<th>التفاصيل الفنية</th>
+<th>التكلفة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>تجهيز قالب التطبيق</td>
+<td>تجهيز المشروع ليكون قابلًا للتعامل معه آليًا</td>
+<td>$25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>إعداد بيانات المتجر</td>
+<td>تغيير اسم التطبيق، رابط المتجر، اسم الحزمة والإعدادات تلقائيًا</td>
+<td>$30</td>
+</tr>
+<tr>
+<td>3</td>
+<td>تجهيز أيقونة التطبيق</td>
+<td>استبدال وتجهيز أيقونة كل متجر تلقائيًا</td>
+<td>$20</td>
+</tr>
+<tr>
+<td>4</td>
+<td>إعداد Firebase والإشعارات</td>
+<td>تجهيز إعدادات Firebase والإشعارات لكل تطبيق</td>
+<td>$25</td>
+</tr>
+<tr>
+<td>5</td>
+<td>إعداد التوقيع والإصدار</td>
+<td>تجهيز إعدادات الإصدار والتوقيع بطريقة آمنة</td>
+<td>$25</td>
+</tr>
+<tr>
+<td>6</td>
+<td>البناء التلقائي</td>
+<td>إعداد عملية البناء وإنتاج ملف التطبيق تلقائيًا (GitHub Actions)</td>
+<td>$40</td>
+</tr>
+<tr>
+<td>7</td>
+<td>الاختبار النهائي</td>
+<td>تجربة إنشاء تطبيق جديد بالكامل من بيانات المتجر حتى ملف التطبيق</td>
+<td>$35</td>
+</tr>
+<tr class="total">
+<td colspan="3"><strong>إجمالي المرحلة الثانية</strong></td>
+<td><strong>$200</strong></td>
+</tr>
+</tbody>
+</table>
+
+<h3 style="margin-top:24px">ملخص إجمالي المشروع</h3>
+<table class="cost-table">
+<thead>
+<tr>
+<th>المهمة / المرحلة</th>
+<th>التكلفة</th>
+<th>المدة الزمنية</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>المرحلة الأولى – التطبيق الأساسي</strong></td>
+<td><strong>$250</strong></td>
+<td><strong>15 يومًا</strong></td>
+</tr>
+<tr>
+<td><strong>المرحلة الثانية – البرامج النصية والبناء التلقائي</strong></td>
+<td><strong>$200</strong></td>
+<td>بعد انتهاء المرحلة الأولى</td>
+</tr>
+<tr class="total">
+<td><strong>إجمالي المشروع الشامل</strong></td>
+<td><strong>$450</strong></td>
+<td><strong>90 يومًا إجمالي المنظومة</strong></td>
+</tr>
+</tbody>
+</table>
+
+<div class="summary" style="margin-top:20px">
+<strong>النتيجة النهائية للمشروع:</strong> سيكون لدينا تطبيق أساسي واحد قابل لإعادة الاستخدام، بالإضافة إلى نظام يساعد على إنشاء تطبيقات متعددة للمتاجر من نفس القالب، مع تقليل التعديلات اليدوية المطلوبة عند إضافة أي متجر جديد. ويظل متجر الويب هو المسؤول عن المحتوى والمنتجات والتصميم، بينما يكون تطبيق Flutter مسؤولاً عن عرض المتجر وتوفير وظائف الهاتف وربطه بالمتجر.
+</div>
+</section>
+
+</div>
+</article>
+</main>
+
+<footer class="footer">مؤسسة منارات العصر — مرجع خطط المشروعات</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
