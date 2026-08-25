@@ -64,7 +64,7 @@
 <div class="report-body">
 
 <div class="risk" style="background:#fff3cd!important;color:#856404!important;border-right-color:#ffebaa!important;margin-bottom:20px;border-right:4px solid #f59e0b!important">
-<strong>⚠️ ملاحظة موجهة للتنسيق (مسودة تقنية):</strong> هذه الوثيقة تمثل مسودة العمل الفنية والتفاصيل التقنية المشتركة والتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. جميع البنود والهياكل والمواصفات المعروضة هنا هي <strong>محل مراجعة وتعديل مستمر وليست نهائية</strong> لحين الاتفاق والاعتماد النهائي بين الطرفين.
+<strong>⚠️ ملاحظة موجهة للتنسيق (مسودة تقنية):</strong> هذه الوثيقة تمثل مسودة العمل الفنية والتفاصيل التقنية المشتركة والتنسيق المباشر بين <strong>مطور التطبيق (Flutter)</strong> و<strong>مطور الباك إند (Backend Developer)</strong>. جميع البنود والهياكل والمواصفات المعروضة هنا هي <strong>محل مراجعة وتعديل مستمر وليست نهائية</strong> لحين الاتفاق والاعتماد النهائي.
 </div>
 
 <!-- Section 1: Overview & Scope -->
@@ -103,7 +103,7 @@
 <!-- Section 2: Messaging Standard -->
 <section>
 <h2>2. نظام وبروتوكول التواصل بين الـWeb والتطبيق (Native Bridge)</h2>
-<p>سيتم الاعتماد على نظام رسائل موحد بروتوكولياً برابط JSON لاتصال الطرفين (Web ↔ Flutter):</p>
+<p>سيتم الاعتماد على نظام رسائل موحد بروتوكولياً برابط JSON لاتصال التطبيق والويب (Web ↔ Flutter):</p>
 
 <div class="note" style="margin-bottom:14px">
 <strong>تجريد واجهة الـ Native Bridge:</strong> يتم توفير واجهة JavaScript باسم <code>NativeBridge</code> من جانب تطبيق Flutter، وتكون طريقة التسجيل والتنفيذ الداخلية متوافقة مع تقنية WebView المستخدمة، بينما يلتزم الـWeb بالـContract المعلن فقط عبر <code>window.NativeBridge.postMessage</code>.
