@@ -122,6 +122,38 @@
 }
 </div>
 
+<h3 style="margin-top:20px">كود وآلية استدعاء واستجابة الـ JavaScript Native Bridge:</h3>
+<p><strong>1. فحص وجود الـ Native Bridge وتوجيه الطلب من الـ JavaScript:</strong></p>
+<div class="code-block">
+<span class="k">function</span> callNativeBridge(action, payload = {}) {<br/>
+&nbsp;&nbsp;<span class="k">const</span> requestId = <span class="s">'req_'</span> + Date.now();<br/>
+&nbsp;&nbsp;<span class="k">const</span> requestData = {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">version</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">action</span>: action,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">request_id</span>: requestId,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">payload</span>: payload<br/>
+&nbsp;&nbsp;};<br/>
+<br/>
+&nbsp;&nbsp;<span class="k">if</span> (window.NativeBridge) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;window.NativeBridge.postMessage(JSON.stringify(requestData));<br/>
+&nbsp;&nbsp;} <span class="k">else</span> {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(<span class="s">"العمل داخل متصفح ويب عادي (لا يوجد Native Bridge)"</span>);<br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+
+<p><strong>2. طريقة استقبال الاستجابة (Callback Handler) داخل الـ Web:</strong></p>
+<div class="code-block">
+window.onNativeBridgeResponse = <span class="k">function</span>(response) {<br/>
+&nbsp;&nbsp;<span class="k">const</span> res = <span class="k">typeof</span> response === <span class="s">'string'</span> ? JSON.parse(response) : response;<br/>
+&nbsp;&nbsp;<span class="k">if</span> (res.success) {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;console.log(<span class="s">"نجاح تنفيذ الإجراء من الهاتف:"</span>, res.action, res.data);<br/>
+&nbsp;&nbsp;} <span class="k">else</span> {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;console.error(<span class="s">"خطأ في تنفيذ الإجراء:"</span>, res.error.code, res.error.message);<br/>
+&nbsp;&nbsp;}<br/>
+};
+</div>
+
 <h3 style="margin-top:18px">مثال تطبيقي: طلب فتح الكاميرا (Open Camera Scenario)</h3>
 <p><strong>1. طلب الـWeb من التطبيق:</strong></p>
 <div class="code-block">
