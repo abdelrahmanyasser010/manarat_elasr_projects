@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="بوابة خطط مشروعات مؤسسة منارات العصر" name="description"/>
+<title>مهام الويب للتجهيز والتكامل — متاجر طوق</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/styles.css" rel="stylesheet"/>
+<style>
+.code-block {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+  direction: ltr;
+  text-align: left;
+  overflow-x: auto;
+  margin: 10px 0 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  line-height: 1.6;
+}
+.code-block .k { color: #f43f5e; font-weight: 700; }
+.code-block .s { color: #38bdf8; }
+.code-block .n { color: #f59e0b; }
+.code-block .b { color: #10b981; }
+</style>
+</head>
+<body class="page-tawq-stores page-report">
+<header class="topbar">
+<div class="wrap nav">
+<a class="brand site-link" href="../../index.html">
+<span class="logo">م</span>
+<span><strong>مؤسسة منارات العصر</strong><small>خطط المشروعات والرؤى</small></span>
+</a>
+<div class="nav-actions"><a class="ghost site-link" href="../../index.html">المشروعات</a></div>
+</div>
+</header>
+
+<main class="report-wrap">
+<div class="report-toolbar">
+<a class="ghost site-link" href="index.html">→ العودة إلى مراحل متاجر طوق</a>
+<button class="print-btn" onclick="window.print()" title="طباعة أو تصدير التقرير بصيغة PDF">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<polyline points="6 9 6 2 18 2 18 9"></polyline>
+<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+<rect x="6" y="14" width="12" height="8"></rect>
+</svg>
+<span>طباعة / تصدير PDF</span>
+</button>
+</div>
+
+<article class="report-paper">
+<div class="report-cover">
+<div class="cover-mark">تكامل Web &amp; Backend Bridge</div>
+<h1>تقرير مهام وتكامل الـWeb والـBackend</h1>
+<p>مواصفات عقود التواصل (Native Bridge Contract) وتجهيز المتجر والخدمات للعمل مع تطبيق Flutter</p>
+</div>
+
+<div class="report-body">
+
+<!-- Section 1: Overview & Scope -->
+<section>
+<h2>1. نطاق العمل وتجهيز المتجر للـ WebView</h2>
+<div class="intro">
+المتجر والـBackend الأساسي موجودان ويعملان بالفعل. المطلوب هو إجراء التعديلات والتهيئة اللازمة لربط المتجر بتطبيق Flutter الذي سيعمل بنظام <strong>WebView</strong>، مع دعم واستدعاء الوظائف الخاصة بالجهاز مثل الكاميرا والموقع والمشاركة والملفات والإشعارات.
+</div>
+
+<div class="report-summary-grid">
+<div class="report-summary-box"><span>حالة النظام الحالي</span><strong>يعمل بالفعل</strong></div>
+<div class="report-summary-box"><span>نمط التكامل</span><strong>Native Bridge Protocol</strong></div>
+<div class="report-summary-box"><span>حالة التكلفة</span><strong>تُحدد لاحقاً</strong></div>
+</div>
+
+<div class="two" style="margin-top:14px">
+<div class="mini">
+<h3>تجهيز وتأكيد عمل المتجر داخل الـ WebView</h3>
+<ul>
+<li>التأكد من عمل المتجر بالكامل وبشكل سلس داخل WebView الموبايل.</li>
+<li>مراجعة جلسات المستخدمين والتسجيل، وحفظ Cookies وLocal Storage.</li>
+<li>تأمين وتجربة السلة والطلبات، والدفع الإلكتروني، والنماذج (Forms).</li>
+<li>تجهيز رفع الملفات والصور للتأكد من توافقها مع الـ WebView.</li>
+<li>تجهيز الصفحات والروابط التي يتم فتحها مباشرة من التطبيق.</li>
+<li>معالجة واستثناء أي مشاكل تظهر داخل WebView ولا تظهر في متصفحات الويب العادية.</li>
+</ul>
+</div>
+<div class="mini">
+<h3>مبدأ التشغيل المستقل والمزدوج</h3>
+<p>الموقع يستمر في العمل بشكل طبيعي عند فتحه من المتصفح التقليدي (Browser)، بينما ينشط الـ Native Bridge تلقائياً عند فتح المتجر من داخل تطبيق Flutter.</p>
+</div>
+</div>
+</section>
+
+<!-- Section 2: Messaging Standard -->
+<section>
+<h2>2. نظام وبروتوكول التواصل بين الـWeb والتطبيق (Native Bridge)</h2>
+<p>سيتم الاعتماد على نظام رسائل موحد بروتوكولياً برابط JSON لاتصال الطرفين (Web ↔ Flutter):</p>
+
+<h3>هيكل طلب الـWeb (Request JSON Schema)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"ACTION_NAME"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"unique-request-id"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {}<br/>
+}
+</div>
+
+<h3>هيكل رد التطبيق (Response JSON Schema)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"ACTION_NAME"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"unique-request-id"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {},<br/>
+&nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
+}
+</div>
+
+<h3 style="margin-top:18px">مثال تطبيقي: طلب فتح الكاميرا (Open Camera Scenario)</h3>
+<p><strong>1. طلب الـWeb من التطبيق:</strong></p>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+
+<p><strong>2. استجابة التطبيق عند النجاح والتقاط الصورة:</strong></p>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"file"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"photo.jpg"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image/jpeg"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"https://example.com/uploads/photo.jpg"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;},<br/>
+&nbsp;&nbsp;<span class="k">"error"</span>: <span class="b">null</span><br/>
+}
+</div>
+
+<p><strong>3. استجابة التطبيق في حالة الرفض أو إلغاء المستخدم:</strong></p>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"version"</span>: <span class="n">1</span>,<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_123456"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">false</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: <span class="b">null</span>,<br/>
+&nbsp;&nbsp;<span class="k">"error"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"code"</span>: <span class="s">"CAMERA_CANCELLED"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"message"</span>: <span class="s">"User cancelled camera"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</section>
+
+<!-- Section 3: Actions Protocol Details -->
+<section>
+<h2>3. تفاصيل الـ Actions بروتوكولياً</h2>
+
+<div class="two">
+<div class="mini">
+<h3>1. الكاميرا (open_camera)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_camera"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_001"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"type"</span>: <span class="s">"image"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+
+<div class="mini">
+<h3>2. الموقع الجغرافي (get_location)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_location"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_002"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: { <span class="k">"accuracy"</span>: <span class="s">"high"</span> }<br/>
+}
+</div>
+<p style="font-size:11px"><strong>النتيجة المرجعة:</strong></p>
+<div class="code-block" style="margin-top:4px">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"get_location"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_002"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"success"</span>: <span class="b">true</span>,<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"latitude"</span>: <span class="n">29.9792</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"longitude"</span>: <span class="n">31.1342</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"accuracy"</span>: <span class="n">10</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+</div>
+
+<div class="two" style="margin-top:14px">
+<div class="mini">
+<h3>3. المشاركة العامة (share)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"share"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_003"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"title"</span>: <span class="s">"اسم المنتج"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"text"</span>: <span class="s">"وصف المشاركة"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"https://store.com/product/123"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+
+<div class="mini">
+<h3>4. مشاركة الموقع (share_location)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"share_location"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_004"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"latitude"</span>: <span class="n">29.9792</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"longitude"</span>: <span class="n">31.1342</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"label"</span>: <span class="s">"موقع المتجر"</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+</div>
+
+<div class="mini" style="margin-top:14px">
+<h3>5. اختيار الملفات (pick_file)</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"pick_file"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"request_id"</span>: <span class="s">"req_005"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"allowed_types"</span>: [<span class="s">"image"</span>, <span class="s">"pdf"</span>],<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"multiple"</span>: <span class="b">false</span><br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+</div>
+</section>
+
+<!-- Section 4: Push Notifications & Device Registration -->
+<section>
+<h2>4. نظام الإشعارات وتسجيل أجهزة المستخدمين (FCM &amp; Deep Links)</h2>
+<p>تجهيز الـBackend لإرسال الإشعارات وتحديد الإجراء والرابط المطلوب فتحهم مباشرة داخل التطبيق عبر Firebase Cloud Messaging (FCM):</p>
+
+<h3>هيكل بيانات الإشعار (Notification Payload):</h3>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"notification"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"title"</span>: <span class="s">"طلب جديد"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"body"</span>: <span class="s">"لديك تحديث جديد على طلبك"</span><br/>
+&nbsp;&nbsp;},<br/>
+&nbsp;&nbsp;<span class="k">"data"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"action"</span>: <span class="s">"open_url"</span>,<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"payload"</span>: {<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"url"</span>: <span class="s">"/orders/123"</span><br/>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br/>
+&nbsp;&nbsp;}<br/>
+}
+</div>
+
+<h3>تدفق المسار عند ضغط المستخدم على الإشعار:</h3>
+<div class="flow">
+<div><strong>Backend:</strong> إرسال الإشعار والـPayload عبر Firebase FCM.</div>
+<div><strong>FCM:</strong> توصيل الإشعار لجهاز الموبايل.</div>
+<div><strong>Flutter Application:</strong> قراءة الـ Action والـ Payload.</div>
+<div><strong>فتح الصفحة:</strong> تمرير الرابط للـ WebView وعرض صفحة الطلب المحددة مباشرة.</div>
+</div>
+
+<h3 style="margin-top:16px">تسجيل أجهزة المستخدمين (FCM Token Registration):</h3>
+<p>إضافة آلية لاستقبال وحفظ FCM Token الخاص بكل جهاز في الباك إند وتحديثه عند التغيير:</p>
+<div class="code-block">
+{<br/>
+&nbsp;&nbsp;<span class="k">"user_id"</span>: <span class="n">123</span>,<br/>
+&nbsp;&nbsp;<span class="k">"device_id"</span>: <span class="s">"device-abc-123"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"platform"</span>: <span class="s">"android"</span>,<br/>
+&nbsp;&nbsp;<span class="k">"fcm_token"</span>: <span class="s">"FCM_TOKEN_HERE"</span><br/>
+}
+</div>
+
+<h3 style="margin-top:16px">صيغ الروابط المباشرة (Deep Links Standard):</h3>
+<div class="two">
+<div class="mini">
+<ul>
+<li><code>/product/{product_id}</code> — صفحة المنتج (مثال: <code>/product/123</code>)</li>
+<li><code>/category/{category_id}</code> — قسم المنتجات</li>
+</ul>
+</div>
+<div class="mini">
+<ul>
+<li><code>/order/{order_id}</code> — تفاصيل الطلب (مثال: <code>/order/456</code>)</li>
+<li><code>/offers/{offer_id}</code> — العروض الخاصة (مثال: <code>/offers/789</code>)</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- Section 5: Error Handling -->
+<section>
+<h2>5. قاموس معالجة الأخطاء والاستثناءات (Error Codes Contract)</h2>
+<p>تحديد وإعادة أكواد أخطاء استثنائية صريحة قابلة للتعامل والتأقلم من جانب الـWeb:</p>
+
+<table class="cost-table">
+<thead>
+<tr>
+<th>رمز الخطأ (Error Code)</th>
+<th>الوصف والسبب التشغيلي</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><code>PERMISSION_DENIED</code></td><td>رفض المستخدم إذن الخاصية (مثل الكاميرا أو الموقع)</td></tr>
+<tr><td><code>PERMISSION_PERMANENTLY_DENIED</code></td><td>رفض الإذن نهائياً من إعدادات النظام وتطلب فتح الإعدادات</td></tr>
+<tr><td><code>LOCATION_DISABLED</code></td><td>خدمة الموقع الجغرافي مغلقة على هاتف المستخدم</td></tr>
+<tr><td><code>CAMERA_UNAVAILABLE</code></td><td>الكاميرا غير متوفرة أو مستخدمة من تطبيق آخر</td></tr>
+<tr><td><code>CAMERA_CANCELLED</code></td><td>قام المستخدم بإلغاء التقاط الصورة دون التقاط شيء</td></tr>
+<tr><td><code>FILE_PICK_CANCELLED</code></td><td>إلغاء نافذة اختيار الملفات دون تحديد ملفات</td></tr>
+<tr><td><code>SHARE_CANCELLED</code></td><td>إلغاء نافذة المشاركة دون إتمام العملية</td></tr>
+<tr><td><code>INVALID_ACTION</code></td><td>الـ Action المرسل غير معروف أو غير مدعوم في إصدار التطبيق</td></tr>
+<tr><td><code>INVALID_PAYLOAD</code></td><td>نقص أو عدم صحة المتغيرات داخل الـ Payload</td></tr>
+<tr><td><code>UNAUTHORIZED_ORIGIN</code></td><td>محاولة استدعاء الـ Bridge من دومين غير موثوق</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- Section 6: Tasks Table -->
+<section>
+<h2>6. جدول المهام المطلوبة من الـWeb والـBackend</h2>
+
+<table class="cost-table">
+<thead>
+<tr>
+<th>#</th>
+<th>المهمة المطلوبة</th>
+<th>التفاصيل الفنية للتجهيز والتكامل</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>تجهيز المتجر للعمل داخل WebView</td><td>مراجعة الواجهات، السلاسة والتجاوب التام داخل بيئة الـ WebView</td></tr>
+<tr><td>2</td><td>مراجعة الجلسات و Auth Storage</td><td>فحص واستقرار تسجيل الدخول، الجلسات، Cookies، و LocalStorage</td></tr>
+<tr><td>3</td><td>مراجعة السلة والطلبات والنماذج</td><td>تأكيد استقرار السلة، إنشاء الطلبات، الدفع الإلكتروني، والـ Forms</td></tr>
+<tr><td>4</td><td>تجهيز رفع الملفات والصور</td><td>دعم وتسهيل رفع الصور والملفات من داخل WebView بسلاسة</td></tr>
+<tr><td>5</td><td>تجهيز الروابط المباشرة</td><td>اعتماد صيغ Deep Links للصفحات والمنتجات والطلبات والأنشطة</td></tr>
+<tr><td>6</td><td>إنشاء واجهة التواصل مع Flutter</td><td>بناء طبقة الـ JavaScript Bridge المستقبلة والمحيطة بالأوامر</td></tr>
+<tr><td>7</td><td>تطبيق نظام Request / Response</td><td>اعتماد بروتوكول JSON لتداول الطلبات والاستجابات بين الطرفين</td></tr>
+<tr><td>8</td><td>تجهيز وظائف الجهاز من جانب الـWeb</td><td>ربط أزرار الكاميرا، الموقع، المشاركة والملفات بالـ Native Bridge</td></tr>
+<tr><td>9</td><td>تجهيز الإشعارات والـ Payload</td><td>إعداد رسائل الباك إند وربطها بالـ Actions والروابط المباشرة</td></tr>
+<tr><td>10</td><td>ربط FCM Token بالـBackend</td><td>إنشاء API استقبال وحفظ الـ Token وتحديثه حسب المستخدم والجهاز</td></tr>
+<tr><td>11</td><td>تعديل الـ API لدعم التطبيق</td><td>تطوير أو تعديل نقاط الـ API لتأمين سرعة واستجابة التطبيق</td></tr>
+<tr><td>12</td><td>معالجة نتائج وأخطاء التطبيق</td><td>تأقلم الـWeb مع أكواد الأخطاء وإظهار تنبيهات مناسبة للمستخدم</td></tr>
+<tr><td>13</td><td>اختبار المتجر داخل WebView</td><td>فحص شامل للأداء، الجلسات، التجاوب، والاستجابة داخل التطبيق</td></tr>
+<tr><td>14</td><td>اختبار التكامل وإصلاح المشاكل</td><td>اختبار دورة الأوامر الكاملة مع تطبيق Flutter وإصلاح أي ثغرات</td></tr>
+</tbody>
+</table>
+
+<div class="note" style="margin-top:16px">
+<strong>ملاحظة مالية:</strong> قائمة المهام موثقة تقنياً وهيكلياً، وتكاليف التنفيذ المالية ستحدد وتعتمد لاحقاً.
+</div>
+</section>
+
+<!-- Section 7: Agreement -->
+<section>
+<h2>7. نقطة الاعتماد الأساسية (Native Bridge Contract)</h2>
+<div class="summary">
+قبل بدء التنفيذ، يتم اعتماد وثيقة <strong>Native Bridge Contract</strong> رسمياً بحيث تضم أسماء العمليات (Actions)، شكل الـRequest والـResponse، متغيرات الـpayload، أخطاء العمليات، بيانات الإشعارات، وصيغ الروابط المباشرة. وسيصبح هذا العقد المعماري قابلاً لإعادة الاستخدام مع المتاجر المختلفة في منصة الـWhite-Label.
+</div>
+</section>
+
+</div>
+</article>
+</main>
+
+<footer class="footer">مؤسسة منارات العصر — مرجع خطط المشروعات</footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>
